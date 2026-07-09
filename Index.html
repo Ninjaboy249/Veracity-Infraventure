@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veracity Infraventure – Plot Management</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --blue:#1a3c6e;--blue-mid:#1e5fa8;--blue-light:#2980d9;
+    --gold:#c9a227;--gold-light:#e8c44a;--gold-pale:#fff8e1;
+    --white:#ffffff;--offwhite:#f5f7fc;--text:#1c2437;--muted:#6b7a99;
+    --card-bg:rgba(255,255,255,0.92);--shadow:0 8px 32px rgba(26,60,110,0.13);
+    --radius:14px;--transition:.25s ease;
+  }
+  body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:15px;color:var(--text);background:var(--offwhite);line-height:1.6}
+  h1,h2,h3,h4{line-height:1.25}
+  a{color:var(--blue-light);text-decoration:none}
+  img{max-width:100%}
+  button{cursor:pointer;border:none;outline:none;font-family:inherit}
+  input,select,textarea{font-family:inherit;font-size:14px;outline:none}
+
+  /* ===== SCROLL SMOOTH ===== */
+  html{scroll-behavior:smooth}
+
+  /* ===== TOP NAV ===== */
+  .re-nav{
+    position:sticky;top:0;z-index:900;
+    background:#fff;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 20px;height:68px;
+    box-shadow:0 2px 16px rgba(0,0,0,.12);
+    border-bottom:3px solid var(--blue);
+  }
+  .re-nav .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+}
+
+
+.re-nav .brand img{
+    height:70px;
+    width:70px;
+    object-fit:contain;
+}
+
+
+.brand-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1.1;
+}
+
+
+.brand-text span{
+    font-family:Georgia,serif;
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    color:#1a3c6e;
+}
+  .re-nav .nav-links{display:flex;gap:4px;flex-wrap:wrap}
+  .re-nav .nav-links a{
+    color:var(--blue);font-size:13px;font-weight:600;padding:6px 11px;border-radius:6px;transition:var(--transition);
+  }
+  .re-nav .nav-links a:hover{background:var(--gold-pale);color:var(--blue)}
+  .re-nav .admin-btn{
+    background:var(--blue);color:#fff;font-weight:700;font-size:12px;
+    padding:6px 14px;border-radius:20px;transition:var(--transition);
+  }
+  .re-nav .admin-btn:hover{background:var(--blue-mid)}
+
+  /* ===== SECTION WRAPPER ===== */
+  .re-section{padding:60px 20px;max-width:1200px;margin:0 auto}
+  .section-title{text-align:center;margin-bottom:40px;}
+  .section-title h2{font-size:clamp(22px,4vw,34px);color:var(--blue);font-weight:700}
+  .section-title p{color:var(--muted);margin-top:8px;font-size:14px}
+  .section-title .gold-bar{width:60px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));margin:12px auto 0;border-radius:2px}
+
+  /* ===== HERO ===== */
+  #hero{
+    position:relative;
+    min-height:90vh;
+    padding:100px 20px 70px;
+    text-align:center;
+    overflow:hidden;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+
+/* YouTube Video Layer */
+.hero-image{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+
+    background-image:url("https://raw.githubusercontent.com/Ninjaboy249/azure-devops-copilot-bugs/master/a1df2721-93f1-4042-98fa-140fb9b40420.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+.hero-video{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    z-index:1;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+
+/* Dark Luxury Overlay */
+.hero-overlay{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(13,35,64,.85),
+        rgba(26,60,110,.55),
+        rgba(0,0,0,.65)
+    );
+
+    z-index:1;
+}
+
+
+/* Content Above Video */
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:1100px;
+}
+
+
+/* Keep text visible */
+
+#hero h1,
+.hero-sub,
+.hero-badge,
+.hero-stats,
+.hero-btns{
+    position:relative;
+    z-index:3;
+}
+  #hero::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(201,162,39,.18),transparent);
+  }
+  .hero-badge{
+    display:inline-block;background:rgba(201,162,39,.2);border:1px solid var(--gold);
+    color:var(--gold-light);font-size:12px;font-weight:600;letter-spacing:1.5px;
+    padding:5px 18px;border-radius:20px;margin-bottom:20px;text-transform:uppercase;
+  }
+  #hero h1{
+    font-size:clamp(26px,5vw,52px);color:#fff;font-weight:800;letter-spacing:-.5px;
+    margin-bottom:16px;position:relative;
+  }
+  #hero h1 span{color:var(--gold-light)}
+  .hero-sub{color:rgba(255,255,255,.75);font-size:clamp(14px,2vw,18px);margin-bottom:36px;max-width:680px;margin-left:auto;margin-right:auto}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:40px;}
+  .stat-card{
+    background:rgba(255,255,255,.1);border:1px solid rgba(201,162,39,.3);
+    backdrop-filter:blur(10px);border-radius:12px;padding:16px 24px;min-width:130px;
+    transition:var(--transition);
+  }
+  .stat-card:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+  .stat-card .sv{font-size:22px;font-weight:800;color:var(--gold-light)}
+  .stat-card .sl{font-size:11px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.8px;margin-top:2px}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 28px;border-radius:8px;font-weight:600;font-size:14px;
+    transition:var(--transition);
+  }
+  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--blue);box-shadow:0 4px 16px rgba(201,162,39,.4)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,162,39,.5)}
+  .btn-outline{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff}
+  .btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff}
+  .btn-blue{background:var(--blue-mid);color:#fff;box-shadow:0 4px 16px rgba(30,95,168,.3)}
+  .btn-blue:hover{background:var(--blue-light);transform:translateY(-2px)}
+  .btn-sm{padding:8px 18px;font-size:13px}
+  .btn-red{background:#e74c3c;color:#fff}
+  .btn-red:hover{background:#c0392b}
+
+  /* ===== QUICK ENQUIRY ===== */
+  #enquiry{background:var(--offwhite)}
+  .eq-form-wrap{
+    background:var(--card-bg);border-radius:var(--radius);padding:36px;
+    box-shadow:var(--shadow);border:1px solid rgba(26,60,110,.08);max-width:820px;margin:0 auto;
+  }
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .form-group{display:flex;flex-direction:column;gap:6px}
+  .form-group label{font-size:13px;font-weight:600;color:var(--blue)}
+  .form-group input,.form-group select,.form-group textarea{
+    padding:11px 14px;border:1.5px solid #dde3f0;border-radius:8px;
+    background:#fff;transition:var(--transition);font-size:14px;color:var(--text);
+  }
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue-mid);box-shadow:0 0 0 3px rgba(30,95,168,.1)}
+  .form-group textarea{resize:vertical;min-height:90px}
+  .form-group.full{grid-column:1/-1}
+  .form-submit{margin-top:24px;text-align:center}
+  .success-msg{
+    display:none;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);
+    border:1px solid #a5d6a7;border-radius:10px;padding:18px 24px;text-align:center;
+    color:#2e7d32;font-weight:600;margin-top:20px;font-size:15px;
+  }
+  .required-star{color:#e74c3c}
+
+  /* ===== DASHBOARD ===== */
+  #dashboard{background:#fff;padding:60px 20px;display:none}
+  .dashboard-wrap{max-width:1200px;margin:0 auto}
+  .dash-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+  .dash-header h3{color:var(--blue);font-size:20px}
+  .dash-stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+  .ds-card{
+    background:var(--offwhite);border:1px solid #dde3f0;border-radius:10px;
+    padding:14px 22px;flex:1;min-width:120px;
+  }
+  .ds-card .dsv{font-size:24px;font-weight:800;color:var(--blue-mid)}
+  .ds-card .dsl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+  .table-wrap{overflow-x:auto;border-radius:10px;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;background:#fff}
+  thead th{
+    background:var(--blue);color:#fff;padding:12px 14px;
+    font-size:12px;font-weight:600;letter-spacing:.5px;text-align:left;text-transform:uppercase;white-space:nowrap;
+  }
+  tbody tr{transition:var(--transition)}
+  tbody tr:hover{background:#f0f4ff}
+  tbody td{padding:11px 14px;border-bottom:1px solid #eef1f8;font-size:13px;vertical-align:middle}
+  .status-badge{
+    display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  }
+  .s-new{background:#e3f2fd;color:#1565c0}
+  .s-contacted{background:#fff3e0;color:#e65100}
+  .s-visit{background:#e8f5e9;color:#2e7d32}
+  .s-converted{background:#ede7f6;color:#4527a0}
+  .s-rejected{background:#fce4ec;color:#b71c1c}
+  .status-select{padding:4px 8px;border:1px solid #dde3f0;border-radius:6px;font-size:12px;cursor:pointer;}
+  .empty-state{text-align:center;padding:48px;color:var(--muted)}
+  .empty-state .ei{font-size:48px;margin-bottom:12px}
+
+  /* ===== PLOTS ===== */
+  #plots{background:var(--offwhite)}
+  .plot-filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:32px}
+  .filter-btn{
+    padding:8px 20px;border-radius:20px;border:2px solid var(--blue);
+    background:transparent;color:var(--blue);font-weight:600;font-size:13px;transition:var(--transition);
+  }
+  .filter-btn.active,.filter-btn:hover{background:var(--blue);color:#fff}
+  .plots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+  .plot-card{
+    background:var(--card-bg);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);border:1px solid rgba(26,60,110,.08);
+    transition:var(--transition);position:relative;
+  }
+  .plot-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(26,60,110,.18)}
+  .plot-card-header{
+    background:linear-gradient(135deg,var(--blue),var(--blue-mid));
+    padding:16px 20px;display:flex;justify-content:space-between;align-items:center;
+  }
+  .plot-no{color:#fff;font-weight:800;font-size:18px}
+  .plot-status-dot{font-size:22px}
+  .plot-body{padding:18px 20px}
+  .plot-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f0f2f8;font-size:13px}
+  .plot-row:last-child{border:none}
+  .plot-row .pk{color:var(--muted)}
+  .plot-row .pv{font-weight:600;color:var(--text)}
+  .plot-price{
+    background:var(--gold-pale);border:1px solid rgba(201,162,39,.3);
+    border-radius:8px;padding:10px 14px;margin:12px 0;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .plot-price .pp{font-size:18px;font-weight:800;color:var(--blue)}
+  .plot-price .pt{font-size:11px;color:var(--muted)}
+  .plot-actions{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0}
+
+  /* ===== MAP ===== */
+  #map-section{background:#fff}
+  .plot-map{
+    max-width:900px;margin:0 auto;
+    background:linear-gradient(135deg,#e8edf8,#f0f4ff);
+    border-radius:var(--radius);padding:32px;
+    box-shadow:var(--shadow);border:1px solid #dde3f0;
+  }
+  .map-legend{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:24px;justify-content:center}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+  .legend-dot{width:14px;height:14px;border-radius:4px}
+  .ld-av{background:#27ae60}
+  .ld-hold{background:#f39c12}
+  .ld-sold{background:#e74c3c}
+  .map-block{margin-bottom:16px}
+  .map-row-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+  .map-row{display:flex;flex-wrap:wrap;gap:8px}
+  .map-plot{
+    width:70px;height:70px;border-radius:10px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;cursor:pointer;font-weight:700;
+    font-size:12px;transition:var(--transition);border:2px solid transparent;
+    position:relative;
+  }
+  .map-plot.available{background:#d4edda;color:#155724;border-color:#a8d5b5}
+  .map-plot.available:hover{background:#27ae60;color:#fff;transform:scale(1.08)}
+  .map-plot.hold{background:#fff3cd;color:#856404;border-color:#ffc107}
+  .map-plot.hold:hover{background:#f39c12;color:#fff;transform:scale(1.08)}
+  .map-plot.sold{background:#f8d7da;color:#721c24;border-color:#f5c6cb;cursor:not-allowed}
+  .map-plot .plot-sz{font-size:10px;font-weight:400;margin-top:2px;opacity:.8}
+
+  /* ===== POPUP ===== */
+  .popup-overlay{
+    display:none;position:fixed;inset:0;z-index:9999;
+    background:rgba(0,0,0,.55);backdrop-filter:blur(4px);
+    align-items:center;justify-content:center;padding:20px;
+  }
+  .popup-overlay.open{display:flex}
+  .popup-box{
+    background:#fff;border-radius:var(--radius);max-width:480px;width:100%;
+    box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden;animation:popIn .25s ease;
+  }
+  @keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+  .popup-header{
+    background:linear-gradient(135deg,var(--blue),var(--blue-mid));
+    padding:20px 24px;display:flex;justify-content:space-between;align-items:center;
+  }
+  .popup-header h3{color:#fff;font-size:18px}
+  .popup-close{background:rgba(255,255,255,.2);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;transition:var(--transition)}
+  .popup-close:hover{background:rgba(255,255,255,.35)}
+  .popup-body{padding:24px}
+  .popup-detail-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f2f8;font-size:14px}
+  .popup-detail-row .pdk{color:var(--muted);font-size:13px}
+  .popup-detail-row .pdv{font-weight:600}
+  .popup-avail{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;margin:12px 0;}
+  .popup-avail.av{background:#d4edda;color:#155724}
+  .popup-avail.hold{background:#fff3cd;color:#856404}
+  .popup-avail.sold{background:#f8d7da;color:#721c24}
+  .popup-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+  /* ===== BOOKING FORM ===== */
+  #booking{background:var(--offwhite)}
+  .booking-wrap{max-width:680px;margin:0 auto}
+  .booking-card{
+    background:var(--card-bg);border-radius:var(--radius);padding:36px;
+    box-shadow:var(--shadow);border:1px solid rgba(26,60,110,.08);
+  }
+  .booking-id-display{
+    display:none;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);
+    border:1px solid #a5d6a7;border-radius:10px;padding:24px;text-align:center;margin-top:24px;
+  }
+  .booking-id-display .bid{font-size:28px;font-weight:800;color:var(--blue);letter-spacing:2px;margin:8px 0}
+  .bid-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .upload-area{
+    border:2px dashed #c5d0e8;border-radius:10px;padding:24px;text-align:center;
+    color:var(--muted);font-size:13px;cursor:pointer;transition:var(--transition);background:#f8faff;
+  }
+  .upload-area:hover{border-color:var(--blue-mid);background:#eef3ff}
+  .upload-area .upload-icon{font-size:32px;margin-bottom:8px}
+
+  /* ===== SITE VISIT ===== */
+  #sitevisit{background:#fff}
+  .sv-wrap{max-width:640px;margin:0 auto}
+
+  /* ===== PRICE CALC ===== */
+  #calculator{background:var(--offwhite)}
+  .calc-wrap{
+    max-width:560px;margin:0 auto;
+    background:var(--card-bg);border-radius:var(--radius);padding:36px;
+    box-shadow:var(--shadow);border:1px solid rgba(26,60,110,.08);
+  }
+  .calc-result{
+    margin-top:24px;background:linear-gradient(135deg,var(--blue),var(--blue-mid));
+    border-radius:12px;padding:24px;display:none;
+  }
+  .calc-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+  .calc-row:last-child{border:none;padding-top:14px}
+  .calc-row .ck{color:rgba(255,255,255,.75);font-size:13px}
+  .calc-row .cv{color:#fff;font-weight:700;font-size:16px}
+  .calc-row.total .ck{color:var(--gold-light);font-weight:700;font-size:15px}
+  .calc-row.total .cv{color:var(--gold-light);font-size:20px}
+
+  /* ===== AMENITIES ===== */
+  #amenities{background:#fff}
+  .amenities-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+  .amenity-card{
+    background:var(--card-bg);border-radius:14px;overflow:hidden;
+    box-shadow:var(--shadow);border:1px solid rgba(26,60,110,.08);transition:var(--transition);
+    position:relative;
+  }
+  .amenity-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(26,60,110,.2);border-color:var(--gold)}
+  .amenity-img-wrap{
+    width:100%;height:130px;overflow:hidden;position:relative;
+  }
+  .amenity-img-wrap img{
+    width:100%;height:100%;object-fit:cover;display:block;transition:.45s ease;
+  }
+  .amenity-card:hover .amenity-img-wrap img{transform:scale(1.08)}
+  .amenity-img-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(to bottom,rgba(26,60,110,.15),rgba(13,35,64,.55));
+  }
+  .amenity-card-body{padding:14px 16px 16px;text-align:center}
+  .amenity-card h4{font-size:14px;color:var(--blue);font-weight:700;margin-bottom:4px}
+  .amenity-card p{font-size:12px;color:var(--muted);line-height:1.5}
+
+  /* ===== PLOT GALLERY ===== */
+  #gallery{background:var(--offwhite)}
+  /* Tab switcher */
+  .gallery-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+  .gallery-tab{padding:8px 22px;border-radius:20px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:600;font-size:13px;cursor:pointer;transition:var(--transition)}
+  .gallery-tab.active,.gallery-tab:hover{background:var(--blue);color:#fff}
+  /* Grid */
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;
+    max-width:1200px;margin:0 auto;
+  }
+  .gallery-item{
+    border-radius:12px;overflow:hidden;position:relative;cursor:pointer;
+    box-shadow:var(--shadow);transition:var(--transition);aspect-ratio:4/3;
+    background:#e8edf5;
+  }
+  .gallery-item:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(26,60,110,.22)}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s ease}
+  .gallery-item:hover img{transform:scale(1.05)}
+  .gallery-caption{
+    position:absolute;bottom:0;left:0;right:0;
+    background:linear-gradient(to top,rgba(13,35,64,.92),transparent);
+    padding:28px 16px 14px;color:#fff;font-size:13px;font-weight:600;
+  }
+  .gallery-caption span{color:var(--gold-light);font-size:11px;font-weight:400;display:block;margin-top:2px}
+  /* Lightbox overlay */
+  .lb-overlay{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:16px}
+  .lb-overlay.open{display:flex}
+  .lb-img{max-width:92vw;max-height:88vh;border-radius:10px;object-fit:contain;box-shadow:0 8px 48px rgba(0,0,0,.6)}
+  .lb-close{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:28px;width:42px;height:42px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .lb-close:hover{background:rgba(255,255,255,.3)}
+  .lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;color:#fff;font-size:24px;width:48px;height:48px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+  .lb-prev{left:14px}.lb-next{right:14px}
+  .lb-prev:hover,.lb-next:hover{background:rgba(255,255,255,.3)}
+  .lb-caption{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;padding:6px 20px;border-radius:20px;font-size:13px;white-space:nowrap}
+
+  /* ===== REAL MAP ===== */
+  #location-map{background:#fff}
+  .real-map-wrap{max-width:1000px;margin:0 auto}
+  .map-embed{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #dde3f0}
+  .map-embed iframe{width:100%;height:420px;border:none;display:block}
+  .map-info-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;justify-content:center}
+  .map-info-chip{
+    background:#fff;border:1px solid #dde3f0;border-radius:8px;
+    padding:10px 18px;font-size:13px;color:var(--blue);font-weight:600;
+    box-shadow:0 2px 8px rgba(26,60,110,.06);
+  }
+  .map-info-chip span{color:var(--muted);font-weight:400}
+
+  /* ===== AI CHAT ===== */
+  .ai-float{
+    position:fixed;bottom:28px;right:28px;z-index:9998;
+    width:60px;height:60px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue-mid),var(--blue));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 24px rgba(26,60,110,.55);cursor:pointer;
+    transition:var(--transition);border:none;
+  }
+  .ai-float:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(26,60,110,.7)}
+  .ai-float svg{width:28px;height:28px;fill:#fff}
+  .ai-float-badge{
+    position:absolute;top:-2px;right:-2px;background:var(--gold);
+    width:18px;height:18px;border-radius:50%;font-size:9px;font-weight:700;
+    color:var(--blue);display:flex;align-items:center;justify-content:center;
+    border:2px solid #fff;
+  }
+  .ai-tooltip{
+    position:absolute;right:70px;background:var(--blue);color:#fff;
+    white-space:nowrap;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;
+    opacity:0;pointer-events:none;transition:var(--transition);
+  }
+  .ai-float:hover .ai-tooltip{opacity:1}
+
+  /* AI Chat Panel */
+  .ai-chat-panel{
+    position:fixed;bottom:100px;right:28px;z-index:9997;
+    width:380px;max-height:580px;
+    background:#fff;border-radius:16px;
+    box-shadow:0 24px 60px rgba(0,0,0,.25);
+    display:none;flex-direction:column;overflow:hidden;
+    animation:popIn .25s ease;
+  }
+  .ai-chat-panel.open{display:flex}
+  .ai-chat-head{
+    background:linear-gradient(135deg,var(--blue),var(--blue-mid));
+    padding:14px 18px;display:flex;align-items:center;gap:12px;
+  }
+  .ai-avatar{
+    width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);
+    border:2px solid rgba(201,162,39,.6);
+    display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+  }
+  .ai-head-info{flex:1}
+  .ai-head-name{color:#fff;font-weight:700;font-size:14px}
+  .ai-head-status{color:rgba(255,255,255,.6);font-size:11px;display:flex;align-items:center;gap:4px}
+  .ai-status-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block}
+  .ai-close{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;
+    border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .ai-close:hover{background:rgba(255,255,255,.3)}
+
+  /* Chat messages */
+  .ai-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f8faff}
+  .ai-msg{max-width:80%;display:flex;flex-direction:column;gap:3px}
+  .ai-msg.bot{align-self:flex-start}
+  .ai-msg.user{align-self:flex-end}
+  .ai-bubble{
+    padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.55;
+  }
+  .ai-msg.bot .ai-bubble{
+    background:#fff;color:var(--text);border-radius:4px 14px 14px 14px;
+    box-shadow:0 1px 4px rgba(26,60,110,.1);
+  }
+  .ai-msg.user .ai-bubble{
+    background:linear-gradient(135deg,var(--blue-mid),var(--blue));
+    color:#fff;border-radius:14px 14px 4px 14px;
+  }
+  .ai-msg-time{font-size:10px;color:var(--muted);padding:0 4px}
+  .ai-msg.user .ai-msg-time{text-align:right}
+  .ai-typing{display:none;align-self:flex-start}
+  .ai-typing.show{display:flex}
+  .ai-typing .ai-bubble{display:flex;align-items:center;gap:4px;padding:12px 16px}
+  .ai-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+  .ai-dot:nth-child(2){animation-delay:.2s}
+  .ai-dot:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+  /* Quick chips */
+  .ai-chips{padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;background:#f8faff;border-top:1px solid #eef1f8}
+  .ai-chip{
+    background:#fff;border:1.5px solid var(--blue);color:var(--blue);
+    font-size:11px;font-weight:600;padding:5px 10px;border-radius:20px;cursor:pointer;
+    transition:var(--transition);white-space:nowrap;
+  }
+  .ai-chip:hover{background:var(--blue);color:#fff}
+
+  /* Input area */
+  .ai-input-row{
+    display:flex;gap:8px;padding:12px 14px;border-top:1px solid #eef1f8;background:#fff;align-items:flex-end;
+  }
+  .ai-input{
+    flex:1;border:1.5px solid #dde3f0;border-radius:22px;padding:9px 14px;
+    font-size:13px;resize:none;max-height:80px;line-height:1.4;
+    transition:var(--transition);font-family:inherit;color:var(--text);
+  }
+  .ai-input:focus{border-color:var(--blue-mid);box-shadow:0 0 0 3px rgba(30,95,168,.1);outline:none}
+  .ai-send{
+    background:linear-gradient(135deg,var(--blue-mid),var(--blue));color:#fff;
+    width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    transition:var(--transition);
+  }
+  .ai-send:hover{transform:scale(1.1)}
+  .ai-send svg{width:16px;height:16px;fill:#fff}
+  .ai-powered{
+    text-align:center;padding:5px 0 8px;font-size:10px;color:var(--muted);background:#fff;
+  }
+
+  /* ===== PRICE TREND ===== */
+  #price-trend{background:var(--offwhite)}
+  .trend-wrap{max-width:900px;margin:0 auto;background:#fff;border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);border:1px solid rgba(26,60,110,.08)}
+  .trend-tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .trend-tab-group{display:flex;gap:4px;background:#f0f4ff;border-radius:8px;padding:3px}
+  .trend-tab{padding:6px 16px;border-radius:6px;border:none;background:transparent;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:var(--transition)}
+  .trend-tab.active{background:#fff;color:var(--blue);box-shadow:0 1px 6px rgba(26,60,110,.15)}
+  .trend-chart-area{position:relative;width:100%;height:280px}
+  .trend-canvas{width:100%;height:100%}
+  .trend-legend{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+  .trend-legend-item{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:5px 14px;border-radius:20px;cursor:pointer}
+  .tl-sultanpur{background:#ffe5e5;color:#c0392b}
+  .tl-sector4{background:#e8eaf6;color:#5c6bc0}
+  .tl-gomti{background:#e8f5e9;color:#27ae60}
+  .trend-yaxis{position:absolute;left:0;top:0;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:0 8px 24px 0;font-size:11px;color:var(--muted)}
+  .trend-xaxis{display:flex;justify-content:space-around;padding:4px 40px 0;font-size:11px;color:var(--muted);font-weight:600}
+
+  /* ===== EMI CALCULATOR ===== */
+  #emi-calc{background:#fff}
+  .emi-wrap{max-width:900px;margin:0 auto;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(26,60,110,.08);overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+  .emi-left{padding:32px}
+  .emi-left h3{font-size:20px;color:var(--blue);font-weight:800;margin-bottom:24px}
+  .emi-field{margin-bottom:20px}
+  .emi-field label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:6px}
+  .emi-field input{width:100%;border:none;border-bottom:2px solid #dde3f0;padding:6px 2px;font-size:17px;font-weight:700;color:var(--text);background:transparent;transition:var(--transition)}
+  .emi-field input:focus{border-color:var(--blue-mid);outline:none}
+  .emi-field .emi-row{display:flex;gap:24px}
+  .emi-field .emi-row > div{flex:1}
+  .emi-cta{background:linear-gradient(135deg,#e74c3c,#c0392b);color:#fff;border:none;width:100%;padding:14px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:var(--transition)}
+  .emi-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(231,76,60,.4)}
+  .emi-right{padding:32px;background:#f0f7ff}
+  .emi-eligible-label{font-size:14px;color:var(--muted);margin-bottom:4px}
+  .emi-amount{font-size:32px;font-weight:800;color:var(--blue);margin-bottom:24px}
+  .emi-donut-wrap{display:flex;align-items:center;gap:24px;margin-bottom:24px}
+  .emi-donut{position:relative;width:120px;height:120px;flex-shrink:0}
+  .emi-donut canvas{width:120px;height:120px}
+  .emi-legend-list{}
+  .emi-legend-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+  .emi-legend-dot{width:13px;height:13px;border-radius:3px;margin-top:3px;flex-shrink:0}
+  .emi-legend-dot.principal{background:#1abc9c}
+  .emi-legend-dot.interest{background:#f39c12}
+  .emi-legend-label{font-size:13px;color:var(--muted)}
+  .emi-legend-val{font-size:15px;font-weight:700;color:var(--text)}
+  .emi-divider{border:none;border-top:1px solid #dde3f0;margin:16px 0}
+  .emi-bank-note{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:8px}
+  .emi-bank-checks{display:flex;gap:16px;flex-wrap:wrap}
+  .emi-bank-checks span{font-size:12px;color:#27ae60;display:flex;align-items:center;gap:4px}
+  @media(max-width:640px){
+    .emi-wrap{grid-template-columns:1fr}
+    .emi-right{border-top:2px solid #dde3f0}
+  }
+
+  /* ===== LOCALITY INFO ===== */
+  #locality{background:var(--offwhite)}
+  .locality-wrap{max-width:900px;margin:0 auto}
+  .locality-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(26,60,110,.08);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .locality-left{padding:28px}
+  .locality-map-thumb{border-radius:10px;overflow:hidden;margin-bottom:16px;border:1px solid #dde3f0}
+  .locality-map-thumb iframe{width:100%;height:200px;border:none;display:block}
+  .locality-intro-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px}
+  .locality-intro-text{font-size:13px;color:var(--muted);line-height:1.7}
+  .locality-right{padding:28px;border-left:1px solid #f0f2f8}
+  .locality-stars{display:flex;gap:3px;margin-bottom:2px}
+  .locality-star{font-size:20px}
+  .locality-reviews{font-size:12px;color:var(--muted);margin-bottom:18px}
+  .locality-stat{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #f0f2f8}
+  .locality-stat:last-child{border:none;margin:0;padding:0}
+  .locality-stat-label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+  .locality-stat-val{font-size:18px;font-weight:800;color:var(--text)}
+  .locality-stat-sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .locality-price-badge{display:inline-flex;align-items:center;gap:6px;background:#fff3f3;border:1px solid #f5c6cb;border-radius:6px;padding:5px 12px;margin-top:4px}
+  .locality-price-badge .lp-val{font-size:16px;font-weight:800;color:var(--text)}
+  .locality-price-badge .lp-change{font-size:12px;color:#c0392b;font-weight:600}
+  .locality-things{margin-top:20px}
+  .locality-things h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px}
+  .locality-things ul{padding-left:16px}
+  .locality-things ul li{font-size:13px;color:var(--muted);line-height:1.8}
+  @media(max-width:640px){
+    .locality-card{grid-template-columns:1fr}
+    .locality-right{border-left:none;border-top:1px solid #f0f2f8}
+  }
+
+  /* ===== FOOTER ===== */
+  .re-footer{
+    background:linear-gradient(135deg,#0d2340,#1a3c6e);
+    padding:40px 20px 24px;text-align:center;color:rgba(255,255,255,.6);font-size:13px;
+  }
+  .re-footer .brand-name{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+}
+
+
+.re-footer .brand-name img{
+    height:70px;
+    width:70px;
+    object-fit:contain;
+}
+
+
+.brand-text1{
+    display:flex;
+    flex-direction:column;
+    line-height:1.1;
+}
+
+
+.brand-text1 span{
+    font-family:Georgia,serif;
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    color:#ffffff;
+}
+  .re-footer .contact-row{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin:16px 0;color:rgba(255,255,255,.8);font-size:13px}
+
+  /* ===== RESPONSIVE CHAT ===== */
+  @media(max-width:480px){
+    .ai-chat-panel{width:calc(100vw - 20px);right:10px;bottom:90px}
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:768px){
+    .re-nav .nav-links{display:none}
+    .re-nav .brand img{height:38px}
+    .hero-btns{flex-direction:column;align-items:center}
+    .hero-btns .btn{width:100%;max-width:280px;justify-content:center}
+    .eq-form-wrap{padding:22px}
+    .booking-card{padding:22px}
+    .calc-wrap{padding:22px}
+    .map-plot{width:58px;height:58px;font-size:11px}
+    .popup-box{margin:0 10px}
+    .dash-header{flex-direction:column}
+  }
+  @media(max-width:480px){
+    .stat-card{min-width:100px;padding:12px 16px}
+    .stat-card .sv{font-size:18px}
+    .map-plot{width:50px;height:50px;font-size:10px}
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  .fade-up{animation:fadeUp .5s ease both}
+  .fade-up-d1{animation-delay:.1s}
+  .fade-up-d2{animation-delay:.2s}
+  .fade-up-d3{animation-delay:.3s}
+
+  /* ===== SPARKLE EFFECTS ===== */
+  @keyframes sparkle{
+    0%{opacity:0;transform:scale(0)}
+    50%{opacity:1}
+    100%{opacity:0;transform:scale(1)}
+  }
+  .sparkle{animation:sparkle 0.6s ease-out}
+  .admin-btn.shimmer{
+    background:linear-gradient(90deg,var(--blue),var(--gold),var(--blue-light),var(--blue));
+    background-size:200% 100%;
+    animation:shimmer 2s infinite;
+    box-shadow:0 0 20px rgba(201,162,39,.8),0 0 40px rgba(30,95,168,.6)
+  }
+  @keyframes shimmer{
+    0%{background-position:200% 0}
+    50%{background-position:-200% 0}
+    100%{background-position:200% 0}
+  }
+
+  /* ===== LOGIN MODAL ===== */
+  .login-modal{
+    display:none;position:fixed;inset:0;z-index:10000;
+    background:rgba(0,0,0,.7);backdrop-filter:blur(8px);
+    align-items:center;justify-content:center;padding:20px;
+  }
+  .login-modal.open{display:flex}
+  .login-container{
+    background:linear-gradient(135deg,#fff,#f0f4ff);
+    border-radius:24px;max-width:420px;width:100%;
+    box-shadow:0 30px 80px rgba(26,60,110,.3);overflow:hidden;
+    animation:slideUp .4s cubic-bezier(.34,.1,.68,1);
+  }
+  @keyframes slideUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+  .login-header{
+    background:linear-gradient(135deg,var(--blue),var(--blue-mid));
+    padding:32px 24px;text-align:center;color:#fff;
+    position:relative;overflow:hidden;
+  }
+  .login-header::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 50%,rgba(255,255,255,.2),transparent);
+  }
+  .login-header h2{
+    font-size:24px;font-weight:800;margin-bottom:8px;position:relative;z-index:1;
+  }
+  .login-header p{
+    font-size:13px;color:rgba(255,255,255,.8);position:relative;z-index:1;
+  }
+  .login-body{padding:32px 24px}
+  .login-form{display:flex;flex-direction:column;gap:16px}
+  .login-group{display:flex;flex-direction:column;gap:8px}
+  .login-group label{font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px}
+  .login-group input{
+    padding:12px 14px;border:2px solid #dde3f0;border-radius:10px;
+    font-size:15px;background:#fff;transition:.2s ease;
+    color:var(--text);font-family:inherit;
+  }
+  .login-group input:focus{
+    border-color:var(--blue-mid);box-shadow:0 0 0 4px rgba(30,95,168,.1);outline:none;
+  }
+  .login-group input::placeholder{color:#aaa}
+  .login-error{
+    display:none;background:#fee;border-left:4px solid #e74c3c;
+    padding:10px 12px;border-radius:6px;font-size:13px;color:#c0392b;
+  }
+  .login-btn{
+    background:linear-gradient(135deg,var(--blue-mid),var(--blue));
+    color:#fff;border:none;padding:14px;border-radius:10px;
+    font-size:15px;font-weight:700;cursor:pointer;transition:.3s ease;
+    box-shadow:0 4px 16px rgba(30,95,168,.3);text-transform:uppercase;letter-spacing:.8px;
+  }
+  .login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,95,168,.4)}
+  .login-btn:active{transform:translateY(0)}
+  .login-footer{
+    border-top:1px solid #e8edf8;padding:16px 24px;text-align:center;
+    font-size:12px;color:var(--muted);
+  }
+  .login-stars{position:absolute;pointer-events:none}
+  .login-star{
+    position:absolute;width:3px;height:3px;background:rgba(201,162,39,.8);
+    border-radius:50%;animation:twinkle 2s infinite;
+  }
+  @keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+  .login-close{
+    position:absolute;top:16px;right:16px;background:rgba(255,255,255,.2);
+    border:none;color:#fff;width:32px;height:32px;border-radius:50%;
+    font-size:20px;cursor:pointer;transition:.2s ease;z-index:10;
+  }
+  .login-close:hover{background:rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+
+<!-- ====== TOP NAV ====== -->
+<nav class="re-nav">
+  <a href="#hero" class="brand">
+    <img 
+      src="https://raw.githubusercontent.com/Ninjaboy249/azure-devops-copilot-bugs/master/a1df2721-93f1-4042-98fa-140fb9b40420.png"
+      alt="Veracity Infraventure Logo">
+      <div class="brand-text">
+        <span>VERACITY</span>
+        <span>INFRAVENTURE</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#map-section">Map</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#location-map">Location</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#price-trend">Trends</a>
+    <a href="#emi-calc">EMI</a>
+    <a href="#locality">Locality</a>
+    <a href="#amenities">Amenities</a>
+  </div>
+  <button class="admin-btn shimmer" onclick="openLoginModal()" title="Admin Login">⚙ Admin</button>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section id="hero">
+   <div class="hero-image"></div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+  <div class="hero-badge">Premium Residential Township</div>
+  <h1 class="fade-up">Find Your <span>Perfect Residential</span> Plot</h1>
+  <p class="hero-sub fade-up fade-up-d1">
+    🏡 Greenfield Township, Sector 12 &nbsp;|&nbsp; 📍 Lucknow–Kanpur Highway, UP<br>
+    RERA Approved &nbsp;|&nbsp; Bank Loan Available
+  </p>
+  <div class="hero-stats fade-up fade-up-d2">
+    <div class="stat-card"><div class="sv">₹1,099</div><div class="sl">Rate / sqft</div></div>
+    <div class="stat-card"><div class="sv">120</div><div class="sl">Total Plots</div></div>
+    <div class="stat-card"><div class="sv">48</div><div class="sl">Available</div></div>
+    <div class="stat-card"><div class="sv">32 Acres</div><div class="sl">Total Area</div></div>
+    <div class="stat-card"><div class="sv">₹8.79 L+</div><div class="sl">Starting Price</div></div>
+  </div>
+  <div class="hero-btns fade-up fade-up-d3">
+    <button class="btn btn-gold" onclick="document.getElementById('plots').scrollIntoView({behavior:'smooth'})">🗺 View Available Plots</button>
+    <button class="btn btn-outline" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'})">📋 Send Enquiry</button>
+    <button class="btn btn-blue" onclick="document.getElementById('sitevisit').scrollIntoView({behavior:'smooth'})">📅 Book Site Visit</button>
+  </div>
+</div>
+</section>
+
+<!-- ====== QUICK ENQUIRY ====== -->
+<section id="enquiry" style="background:var(--offwhite);padding:60px 20px">
+  <div class="re-section" style="padding:0">
+    <div class="section-title">
+      <h2>Quick Enquiry</h2>
+      <div class="gold-bar"></div>
+      <p>Our property advisor will contact you within 30 minutes</p>
+    </div>
+    <div class="eq-form-wrap">
+      <form id="enquiryForm" onsubmit="submitEnquiry(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Customer Name <span class="required-star">*</span></label>
+            <input type="text" id="eq_name" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Mobile Number <span class="required-star">*</span></label>
+            <input type="tel" id="eq_mobile" placeholder="+91 XXXXXXXXXX" required>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp Number</label>
+            <input type="tel" id="eq_whatsapp" placeholder="+91 XXXXXXXXXX">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="eq_email" placeholder="email@example.com">
+          </div>
+          <div class="form-group">
+            <label>Purpose <span class="required-star">*</span></label>
+            <select id="eq_purpose" required>
+              <option value="">Select Purpose</option>
+              <option>Buy Plot</option>
+              <option>Investment</option>
+              <option>Site Visit</option>
+              <option>Price Enquiry</option>
+              <option>Callback Request</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Interested Plot Size</label>
+            <select id="eq_size">
+              <option value="">Select Size</option>
+              <option>800 sqft</option>
+              <option>1000 sqft</option>
+              <option>1200 sqft</option>
+              <option>1500 sqft</option>
+              <option>2000+ sqft</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Budget</label>
+            <select id="eq_budget">
+              <option value="">Select Budget</option>
+              <option>Below 10 Lakh</option>
+              <option>10–20 Lakh</option>
+              <option>20–50 Lakh</option>
+              <option>50 Lakh+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Location</label>
+            <input type="text" id="eq_location" placeholder="Area/city preference">
+          </div>
+          <div class="form-group full">
+            <label>Message</label>
+            <textarea id="eq_message" placeholder="Any specific requirements or questions…"></textarea>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-gold" style="font-size:15px;padding:14px 48px">
+            📩 Submit Enquiry
+          </button>
+        </div>
+      </form>
+      <div class="success-msg" id="eq_success">
+        ✅ Thank you! Our property advisor will contact you shortly.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== LOGIN MODAL ====== -->
+<div class="login-modal" id="loginModal">
+  <div class="login-container">
+    <button class="login-close" onclick="closeLoginModal()">×</button>
+    <div class="login-header">
+      <h2>🔐 Admin Access</h2>
+      <p>Veracity Infraventure Management</p>
+    </div>
+    <div class="login-body">
+      <form class="login-form" onsubmit="handleAdminLogin(event)">
+        <div class="login-group">
+          <label>Username</label>
+          <input type="text" id="adminUsername" placeholder="Enter username" required>
+        </div>
+        <div class="login-group">
+          <label>Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter password" required>
+        </div>
+        <div class="login-error" id="loginError"></div>
+        <button type="submit" class="login-btn">🔓 Login</button>
+      </form>
+    </div>
+    <div class="login-footer">
+      Use your credentials to access the admin dashboard
+    </div>
+  </div>
+</div>
+
+<!-- ====== DASHBOARD ====== -->
+  <div class="dashboard-wrap">
+    <div class="dash-header">
+      <h3>📊 Enquiry Dashboard</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-blue btn-sm" onclick="refreshDashboard()">🔄 Refresh</button>
+        <button class="btn btn-gold btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="btn btn-red btn-sm" onclick="clearAllLeads()">🗑 Clear All</button>
+      </div>
+    </div>
+    <div class="dash-stats" id="dashStats"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Lead ID</th><th>Name</th><th>Phone</th>
+            <th>Requirement</th><th>Budget</th><th>Date</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="leadsTableBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyLeads" style="display:none">
+        <div class="ei">📭</div>No leads yet. Submit an enquiry to see it here.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== AVAILABLE PLOTS ====== -->
+<section id="plots" style="padding:60px 20px;background:var(--offwhite)">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-title">
+      <h2>Available Plots</h2>
+      <div class="gold-bar"></div>
+      <p>Choose from our premium residential plot inventory</p>
+    </div>
+    <div class="plot-filters">
+      <button class="filter-btn active" onclick="filterPlots('all',this)">All Plots</button>
+      <button class="filter-btn" onclick="filterPlots('Available',this)">🟢 Available</button>
+      <button class="filter-btn" onclick="filterPlots('Hold',this)">🟡 On Hold</button>
+      <button class="filter-btn" onclick="filterPlots('Sold',this)">🔴 Sold</button>
+    </div>
+    <div class="plots-grid" id="plotsGrid"></div>
+  </div>
+</section>
+
+<!-- ====== INTERACTIVE MAP ====== -->
+<section id="map-section" style="background:#fff;padding:60px 20px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-title">
+      <h2>Interactive Plot Map</h2>
+      <div class="gold-bar"></div>
+      <p>Click any plot to see details and book</p>
+    </div>
+    <div class="plot-map">
+      <div class="map-legend">
+        <div class="legend-item"><div class="legend-dot ld-av"></div>Available</div>
+        <div class="legend-item"><div class="legend-dot ld-hold"></div>On Hold</div>
+        <div class="legend-item"><div class="legend-dot ld-sold"></div>Sold</div>
+      </div>
+      <div id="plotMapContainer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLOT DETAIL POPUP ===== -->
+<div class="popup-overlay" id="plotPopup">
+  <div class="popup-box">
+    <div class="popup-header">
+      <h3 id="popupTitle">Plot A101</h3>
+      <button class="popup-close" onclick="closePopup('plotPopup')">×</button>
+    </div>
+    <div class="popup-body" id="popupBody"></div>
+  </div>
+</div>
+
+<!-- ====== BOOKING FORM ====== -->
+<section id="booking" style="padding:60px 20px">
+  <div class="re-section" style="padding:0">
+    <div class="section-title">
+      <h2>Book a Plot</h2>
+      <div class="gold-bar"></div>
+      <p>Secure your plot with a booking amount</p>
+    </div>
+    <div class="booking-wrap">
+      <div class="booking-card">
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Selected Plot No <span class="required-star">*</span></label>
+              <input type="text" id="bk_plot" placeholder="e.g. A101" required>
+            </div>
+            <div class="form-group">
+              <label>Customer Name <span class="required-star">*</span></label>
+              <input type="text" id="bk_name" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label>Mobile <span class="required-star">*</span></label>
+              <input type="tel" id="bk_mobile" placeholder="+91 XXXXXXXXXX" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="bk_email" placeholder="email@example.com">
+            </div>
+            <div class="form-group full">
+              <label>Address</label>
+              <textarea id="bk_address" placeholder="Full residential address…" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Booking Amount (₹) <span class="required-star">*</span></label>
+              <input type="number" id="bk_amount" placeholder="e.g. 50000" required>
+            </div>
+            <div class="form-group">
+              <label>Payment Mode</label>
+              <select id="bk_payment">
+                <option>UPI</option>
+                <option>Bank Transfer</option>
+                <option>Cash</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Upload Payment Screenshot</label>
+              <div class="upload-area" onclick="document.getElementById('bk_file').click()">
+                <div class="upload-icon">📎</div>
+                <div id="upload_label">Click to upload screenshot (JPG/PNG/PDF)</div>
+                <input type="file" id="bk_file" style="display:none" accept="image/*,.pdf" onchange="updateFileName(this)">
+              </div>
+            </div>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-gold" style="font-size:15px;padding:14px 48px">
+              🔒 Confirm Booking
+            </button>
+          </div>
+        </form>
+        <div class="booking-id-display" id="bookingSuccess">
+          <div class="bid-label">Your Temporary Booking ID</div>
+          <div class="bid" id="bookingID">BOOK-2026-001</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:8px">
+            Please save this ID. Our team will contact you within 2 hours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SITE VISIT ====== -->
+<section id="sitevisit" style="background:#fff;padding:60px 20px">
+  <div class="re-section" style="padding:0">
+    <div class="section-title">
+      <h2>Book a Site Visit</h2>
+      <div class="gold-bar"></div>
+      <p>Schedule a free guided tour of the township</p>
+    </div>
+    <div class="sv-wrap">
+      <div class="booking-card">
+        <form id="siteVisitForm" onsubmit="submitSiteVisit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Your Name <span class="required-star">*</span></label>
+              <input type="text" id="sv_name" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label>Phone <span class="required-star">*</span></label>
+              <input type="tel" id="sv_phone" placeholder="+91 XXXXXXXXXX" required>
+            </div>
+            <div class="form-group">
+              <label>Visit Date <span class="required-star">*</span></label>
+              <input type="date" id="sv_date" required>
+            </div>
+            <div class="form-group">
+              <label>Visit Time <span class="required-star">*</span></label>
+              <select id="sv_time" required>
+                <option value="">Select Time</option>
+                <option>09:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>02:00 PM</option>
+                <option>03:00 PM</option>
+                <option>04:00 PM</option>
+                <option>05:00 PM</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Number of Visitors</label>
+              <input type="number" id="sv_visitors" min="1" max="10" placeholder="1" value="1">
+            </div>
+            <div class="form-group">
+              <label>Vehicle Required?</label>
+              <select id="sv_vehicle">
+                <option>No – I will arrange my own</option>
+                <option>Yes – Please arrange pickup</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-gold" style="font-size:15px;padding:14px 48px">
+              📅 Confirm Visit
+            </button>
+          </div>
+        </form>
+        <div class="success-msg" id="sv_success">
+          ✅ Site visit scheduled! Our team will confirm within 30 minutes.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PRICE CALCULATOR ====== -->
+<section id="calculator" style="padding:60px 20px;background:var(--offwhite)">
+  <div class="re-section" style="padding:0">
+    <div class="section-title">
+      <h2>Price Calculator</h2>
+      <div class="gold-bar"></div>
+      <p>Estimate your total investment instantly</p>
+    </div>
+    <div class="calc-wrap">
+      <div class="form-grid" style="grid-template-columns:1fr 1fr">
+        <div class="form-group">
+          <label>Plot Size (sqft)</label>
+          <input type="number" id="calc_size" placeholder="e.g. 1200" oninput="calculatePrice()">
+        </div>
+        <div class="form-group">
+          <label>Rate per sqft (₹)</label>
+          <input type="number" id="calc_rate" placeholder="e.g. 1800" value="1800" oninput="calculatePrice()">
+        </div>
+      </div>
+      <div class="calc-result" id="calcResult">
+        <div class="calc-row">
+          <span class="ck">Plot Cost</span>
+          <span class="cv" id="cr_plot">—</span>
+        </div>
+        <div class="calc-row">
+          <span class="ck">Registration (est. 6%)</span>
+          <span class="cv" id="cr_reg">—</span>
+        </div>
+        <div class="calc-row">
+          <span class="ck">Stamp Duty (est. 5%)</span>
+          <span class="cv" id="cr_stamp">—</span>
+        </div>
+        <div class="calc-row total">
+          <span class="ck">💰 Total Estimated</span>
+          <span class="cv" id="cr_total">—</span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:24px">
+        <button class="btn btn-gold" onclick="scrollTo('#enquiry')">Get Exact Quote →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROJECT AMENITIES ====== -->
+<section id="amenities" style="background:#fff;padding:60px 20px">
+  <div class="re-section" style="padding:0">
+    <div class="section-title">
+      <h2>World-Class Amenities</h2>
+      <div class="gold-bar"></div>
+      <p>Everything you need for a premium lifestyle</p>
+    </div>
+    <div class="amenities-grid">
+      <div class="amenity-card">
+        <div class="amenity-img-wrap">
+          <img src="https://raw.githubusercontent.com/Ninjaboy249/azure-devops-copilot-bugs/7ff037cbf02fcf5ae0e57811af329f002c4bea09/247.webp" loading="lazy">
+          <div class="amenity-img-overlay"></div>
+        </div>
+        <div class="amenity-card-body"><h4>24/7 Security</h4><p>CCTV surveillance &amp; gated community</p></div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-img-wrap">
+          <img src="https://raw.githubusercontent.com/Ninjaboy249/azure-devops-copilot-bugs/a723b658fbaa50fe7e7a7fefdcb91feac2dcc82f/gardens.webp" alt="Green Gardens" loading="lazy">
+          <div class="amenity-img-overlay"></div>
+        </div>
+        <div class="amenity-card-body"><h4>Green Gardens</h4><p>Landscaped parks &amp; walking trails</p></div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-img-wrap">
+          <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=400&q=80" alt="Power Supply" loading="lazy">
+          <div class="amenity-img-overlay"></div>
+        </div>
+        <div class="amenity-card-body"><h4>Power Supply</h4><p>Underground cabling, 24/7 power</p></div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-img-wrap">
+          <img src="https://raw.githubusercontent.com/Ninjaboy249/azure-devops-copilot-bugs/b023a37ced32b84e7207e03453f79e3507986bec/water.webp" alt="Water Supply" loading="lazy">
+          <div class="amenity-img-overlay"></div>
+        </div>
+        <div class="amenity-card-body"><h4>Water Supply</h4><p>Overhead tank &amp; borewells</p></div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-img-wrap">
+          <img src="https://raw.githubusercontent.com/Ninjaboy249/azure-devops-copilot-bugs/a694eed04d3e171d6e7bd0930c12d24b0810c012/wideroad.webp" alt="Wide Roads" loading="lazy">
+          <div class="amenity-img-overlay"></div>
+        </div>
+        <div class="amenity-card-body"><h4>Wide Roads</h4><p>30–60 ft BT roads with street lights</p></div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-img-wrap">
+          <img src="https://raw.githubusercontent.com/Ninjaboy249/azure-devops-copilot-bugs/998783d0b62ec81a735ef5f86fc7544c6551d4e8/drainage.webp" alt="Drainage" loading="lazy">
+          <div class="amenity-img-overlay"></div>
+        </div>
+        <div class="amenity-card-body"><h4>Drainage</h4><p>Underground storm water drainage</p></div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-img-wrap">
+          <img src="https://raw.githubusercontent.com/Ninjaboy249/azure-devops-copilot-bugs/bed976c3a0088cb23104bfbde38ae380840a8cda/clubhouse.webp" alt="Club House" loading="lazy">
+          <div class="amenity-img-overlay"></div>
+        </div>
+        <div class="amenity-card-body"><h4>Club House</h4><p>Swimming pool &amp; gym facility</p></div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-img-wrap">
+          <img src="https://raw.githubusercontent.com/Ninjaboy249/azure-devops-copilot-bugs/52d995832feaa9678a7931c1ae676c25f851a7ad/download.webp" alt="Temple" loading="lazy">
+          <div class="amenity-img-overlay"></div>
+        </div>
+        <div class="amenity-card-body"><h4>Temple</h4><p>Community temple within campus</p></div>
+      </div>
+      <div class="amenity-card">
+        <div class="amenity-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&q=80" alt="Optical Fibre" loading="lazy">
+          <div class="amenity-img-overlay"></div>
+        </div>
+        <div class="amenity-card-body"><h4>Optical Fibre</h4><p>High-speed internet connectivity</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PHOTO GALLERY ====== -->
+<section id="gallery" style="background:var(--offwhite);padding:60px 20px">
+  <div class="re-section" style="padding:0">
+    <div class="section-title">
+      <h2>Project Gallery</h2>
+      <div class="gold-bar"></div>
+      <p>Real photos from Greenfield Township · Sultanpur Road, Lucknow</p>
+    </div>
+    <!-- Category tabs -->
+    <div class="gallery-tabs">
+      <button class="gallery-tab active" onclick="filterGallery('all',this)">All Photos</button>
+      <button class="gallery-tab" onclick="filterGallery('plot',this)">Plot Views</button>
+      <button class="gallery-tab" onclick="filterGallery('boundary',this)">Boundary &amp; Walls</button>
+      <button class="gallery-tab" onclick="filterGallery('entry',this)">Entry &amp; Roads</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lb-overlay" id="lbOverlay" onclick="if(event.target===this)closeLB()">
+  <button class="lb-close" onclick="closeLB()">×</button>
+  <button class="lb-prev" onclick="lbNav(-1)">‹</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-next" onclick="lbNav(1)">›</button>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<!-- ====== REAL LOCATION MAP ====== -->
+<section id="location-map" style="background:#fff;padding:60px 20px">
+  <div class="re-section" style="padding:0">
+    <div class="section-title">
+      <h2>Our Location</h2>
+      <div class="gold-bar"></div>
+      <p>Greenfield Township — Lucknow–Kanpur Highway (NH-27), Uttar Pradesh</p>
+    </div>
+    <div class="real-map-wrap">
+      <div class="map-embed">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114695.25!2d80.9462!3d26.8467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd991f32b16b%3A0x93ccba8909978be7!2sLucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Greenfield Township Location">
+        </iframe>
+      </div>
+      <div class="map-info-row">
+        <div class="map-info-chip">📍 NH-27 Lucknow–Kanpur Highway <span>· Sector 12</span></div>
+        <div class="map-info-chip">🚗 25 mins <span>from Lucknow city centre</span></div>
+        <div class="map-info-chip">✈ 18 km <span>from Amausi Airport</span></div>
+        <div class="map-info-chip">🚆 12 km <span>from Lucknow Charbagh Station</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PRICE TREND CHART ====== -->
+<section id="price-trend" style="padding:60px 20px">
+  <div class="re-section" style="padding:0">
+    <div class="section-title">
+      <h2>Price Trend — Sultanpur Road Area</h2>
+      <div class="gold-bar"></div>
+      <p>₹ per sq.ft quarterly trend · Lucknow micro-markets</p>
+    </div>
+    <div class="trend-wrap">
+      <div class="trend-tabs">
+        <div class="trend-tab-group">
+          <button class="trend-tab active" onclick="setTrendPeriod('1Y',this)">1Y</button>
+          <button class="trend-tab" onclick="setTrendPeriod('3Y',this)">3Y</button>
+          <button class="trend-tab" onclick="setTrendPeriod('5Y',this)">5Y</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted)">Source: Magicbricks / 99acres market data</div>
+      </div>
+      <div class="trend-chart-area">
+        <canvas id="trendCanvas" class="trend-canvas"></canvas>
+      </div>
+      <div class="trend-xaxis" id="trendXAxis"></div>
+      <div class="trend-legend">
+        <span class="trend-legend-item tl-sultanpur">● Sultanpur Road</span>
+        <span class="trend-legend-item tl-sector4">● Sector 4 Gomti Nagar</span>
+        <span class="trend-legend-item tl-gomti">● Gomti Nagar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== EMI CALCULATOR ====== -->
+<section id="emi-calc" style="padding:60px 20px">
+  <div class="re-section" style="padding:0">
+    <div class="section-title">
+      <h2>Home Loan EMI Calculator</h2>
+      <div class="gold-bar"></div>
+      <p>Plan your home loan repayment instantly</p>
+    </div>
+    <div class="emi-wrap">
+      <div class="emi-left">
+        <h3>Home Loan EMI Calculator</h3>
+        <div class="emi-field">
+          <label>Loan Amount</label>
+          <input type="number" id="emi_loan" value="6678000" oninput="calcEMI()">
+        </div>
+        <div class="emi-field">
+          <div class="emi-row">
+            <div>
+              <label>Loan Tenure (years)</label>
+              <input type="number" id="emi_tenure" value="30" min="1" max="30" oninput="calcEMI()">
+            </div>
+            <div>
+              <label>Interest Rate % (p.a.)</label>
+              <input type="number" id="emi_rate" value="7.1" step="0.1" min="1" max="20" oninput="calcEMI()">
+            </div>
+          </div>
+        </div>
+        <button class="emi-cta" onclick="calcEMI()">Check Home Loan Eligibility</button>
+      </div>
+      <div class="emi-right">
+        <div class="emi-eligible-label">You are Eligible for EMI Amount</div>
+        <div class="emi-amount" id="emiResult">₹44,878</div>
+        <div class="emi-donut-wrap">
+          <div class="emi-donut"><canvas id="donutCanvas" width="120" height="120"></canvas></div>
+          <div class="emi-legend-list">
+            <div class="emi-legend-item">
+              <div class="emi-legend-dot principal"></div>
+              <div>
+                <div class="emi-legend-label">Principal Amount</div>
+                <div class="emi-legend-val" id="emiPrincipal">₹66,78,000</div>
+              </div>
+            </div>
+            <div class="emi-legend-item">
+              <div class="emi-legend-dot interest"></div>
+              <div>
+                <div class="emi-legend-label">Total Interest</div>
+                <div class="emi-legend-val" id="emiInterest">₹94,78,186</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr class="emi-divider">
+        <div class="emi-bank-note">✦ Best rates from leading banks</div>
+        <div class="emi-bank-checks">
+          <span>✔ Offers from 34+ Banks</span>
+          <span>✔ Lowest Interest Rate</span>
+          <span>✔ Highest Loan Value</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== LOCALITY INFO ====== -->
+<section id="locality" style="padding:60px 20px">
+  <div class="re-section" style="padding:0">
+    <div class="section-title">
+      <h2>About Sultanpur Road, Lucknow</h2>
+      <div class="gold-bar"></div>
+      <p>Locality insights &amp; neighbourhood overview</p>
+    </div>
+    <div class="locality-wrap">
+      <div class="locality-card">
+        <div class="locality-left">
+          <div class="locality-map-thumb">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28671.6!2d80.9931!3d26.7922!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfdc64a4f9b33%3A0x65d62b7de56699d1!2sSultanpur%20Rd%2C%20Lucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000001"
+              allowfullscreen="" loading="lazy" title="Sultanpur Road Lucknow"></iframe>
+          </div>
+          <div class="locality-intro-title">Locality introduction &amp; neighbourhood</div>
+          <div class="locality-intro-text">
+            Sultanpur Road is the main highway and a prime residential neighbourhood in Lucknow,
+            located near the Nawab Wajid Ali Shah Zoological Garden. It connects key areas including
+            Ahmamau, Bagiam, and the Lucknow–Sultanpur National Highway (NH-731), making it one of
+            the fastest-growing real estate corridors in the city with excellent connectivity to the
+            Lucknow–Kanpur Highway and Amausi Airport.
+          </div>
+          <div class="locality-things" style="margin-top:16px">
+            <h4>Things to keep in mind</h4>
+            <ul>
+              <li>High appreciation potential — prices up 8% YoY</li>
+              <li>Close to Lucknow International Airport (18 km)</li>
+              <li>Metro connectivity planned for 2027</li>
+              <li>Multiple reputed schools &amp; hospitals within 5 km</li>
+            </ul>
+          </div>
+        </div>
+        <div class="locality-right">
+          <div class="locality-stars">
+            <span class="locality-star">★</span><span class="locality-star">★</span>
+            <span class="locality-star">★</span><span class="locality-star">★</span>
+            <span class="locality-star" style="color:#ddd">★</span>
+          </div>
+          <div class="locality-reviews">4.0 · 141 reviews</div>
+          <div class="locality-stat">
+            <div class="locality-stat-label">Rank</div>
+            <div class="locality-stat-val">61 <span style="font-size:14px;font-weight:400;color:var(--muted)">out of 998 localities</span></div>
+          </div>
+          <div class="locality-stat">
+            <div class="locality-stat-label">Locality Average Price</div>
+            <div class="locality-price-badge">
+              <span class="lp-val">₹6,161/sq.ft</span>
+              <span class="lp-change">▼ ₹28 (-0.5%) QoQ</span>
+            </div>
+            <div class="locality-stat-sub" style="margin-top:8px">vs. Veracity Infraventure: <strong style="color:#27ae60">₹1,099/sq.ft</strong> — <span style="color:#27ae60;font-weight:600">82% more affordable</span></div>
+          </div>
+          <div class="locality-stat">
+            <div class="locality-stat-label">Nearby Localities</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+              <span style="background:#f0f4ff;color:var(--blue);font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px">Gomti Nagar</span>
+              <span style="background:#f0f4ff;color:var(--blue);font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px">Sector 4 Gomti Nagar</span>
+              <span style="background:#f0f4ff;color:var(--blue);font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px">Hazratganj</span>
+              <span style="background:#f0f4ff;color:var(--blue);font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px">Charbagh</span>
+            </div>
+          </div>
+          <div class="locality-stat">
+            <div class="locality-stat-label">Price Trend (1Y)</div>
+            <div style="display:flex;gap:12px;margin-top:6px;flex-wrap:wrap">
+              <div style="text-align:center">
+                <div style="font-size:11px;color:var(--muted)">Sultanpur Road</div>
+                <div style="font-size:15px;font-weight:700;color:#c0392b">₹5,558–₹6,161</div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:11px;color:var(--muted)">Gomti Nagar</div>
+                <div style="font-size:15px;font-weight:700;color:#27ae60">₹7,300–₹7,900</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="re-footer">
+  <div class="brand-name" style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px">
+    <!-- Footer logo — white/light version for dark background -->
+    <img 
+    src="https://raw.githubusercontent.com/Ninjaboy249/azure-devops-copilot-bugs/master/a1df2721-93f1-4042-98fa-140fb9b40420.png"
+    alt="Veracity Logo">
+
+    <div class="brand-text1">
+        <span>VERACITY</span>
+        <span>INFRAVENTURE</span>
+    </div>
+  </div>
+  <div class="contact-row">
+    <span>📞 +91-9919666627</span>
+    <span>📞 +91-9044035051</span>
+    <span>✉ sales@veracityinfraventure.com</span>
+  </div>
+  <div>Sector 12, Greenfield Township · Lucknow–Kanpur Highway, UP · RERA Approved</div>
+  <div style="margin-top:12px;color:rgba(255,255,255,.35);font-size:11px">
+    © 2026 Veracity Infraventure. All rights reserved.
+  </div>
+</footer>
+
+<!-- ====== AI CHAT FLOAT ====== -->
+<button class="ai-float" onclick="toggleAIChat()" title="Ask AI about plots">
+  <span class="ai-tooltip">Ask AI about plots</span>
+  <span class="ai-float-badge">AI</span>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+    <path d="M9 8h2v8H9zm4 0h2v8h-2z" style="display:none"/>
+    <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+  </svg>
+</button>
+
+<!-- ====== AI CHAT PANEL ====== -->
+<div class="ai-chat-panel" id="aiChatPanel">
+  <div class="ai-chat-head">
+    <div class="ai-avatar">🤖</div>
+    <div class="ai-head-info">
+      <div class="ai-head-name">Veracity AI Assistant</div>
+      <div class="ai-head-status"><span class="ai-status-dot"></span> Online · Powered by GPT-4o</div>
+    </div>
+    <button class="ai-close" onclick="toggleAIChat()">×</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-msg bot">
+      <div class="ai-bubble">👋 Hello! I'm <strong>Veracity AI</strong> — your smart property assistant.<br><br>
+        I can <strong>instantly</strong>:<br>
+        📋 <strong>Submit your Enquiry</strong> — just chat with me<br>
+        🔒 <strong>Book a Plot</strong> — I'll collect &amp; confirm everything<br>
+        📅 <strong>Schedule a Site Visit</strong> — pick date &amp; time<br>
+        💬 Answer any questions about plots, prices &amp; amenities<br><br>
+        Tap a button below or just type what you need! 👇
+      </div>
+      <div class="ai-msg-time">Just now</div>
+    </div>
+  </div>
+  <div class="ai-typing" id="aiTyping">
+    <div class="ai-bubble"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div>
+  </div>
+  <div class="ai-chips" id="aiChips">
+    <button class="ai-chip" onclick="startFlow('enquiry')" style="background:linear-gradient(135deg,var(--blue),var(--blue-mid));color:#fff;border-color:var(--blue-mid)">📋 Send Enquiry</button>
+    <button class="ai-chip" onclick="startFlow('booking')" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--blue);border-color:var(--gold)">🔒 Book a Plot</button>
+    <button class="ai-chip" onclick="startFlow('sitevisit')" style="background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;border-color:#27ae60">📅 Site Visit</button>
+    <button class="ai-chip" onclick="sendChip(this)">Available plots?</button>
+    <button class="ai-chip" onclick="sendChip(this)">Price per sqft?</button>
+    <button class="ai-chip" onclick="sendChip(this)">Amenities?</button>
+  </div>
+  <div class="ai-input-row">
+    <textarea class="ai-input" id="aiInput" placeholder="Ask about plots, prices, booking…" rows="1"
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAIMessage()}"></textarea>
+    <button class="ai-send" onclick="sendAIMessage()">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+  <div class="ai-powered">Powered by OpenAI GPT-4o</div>
+</div>
+
+<!-- ====== JAVASCRIPT ====== -->
+<script>
+/* ===== DATA ===== */
+var plotData = [
+  {id:'A101',size:'800 sqft',facing:'East',road:'30 ft',price:'₹14.40 L',status:'Available'},
+  {id:'A102',size:'1000 sqft',facing:'North',road:'30 ft',price:'₹18.00 L',status:'Available'},
+  {id:'A103',size:'1200 sqft',facing:'East',road:'30 ft',price:'₹21.60 L',status:'Hold'},
+  {id:'A104',size:'1500 sqft',facing:'North-East',road:'40 ft',price:'₹27.00 L',status:'Sold'},
+  {id:'A105',size:'2000 sqft',facing:'West',road:'40 ft',price:'₹36.00 L',status:'Available'},
+  {id:'B101',size:'800 sqft',facing:'South',road:'30 ft',price:'₹14.40 L',status:'Sold'},
+  {id:'B102',size:'1000 sqft',facing:'East',road:'30 ft',price:'₹18.00 L',status:'Available'},
+  {id:'B103',size:'1200 sqft',facing:'North',road:'60 ft',price:'₹21.60 L',status:'Available'},
+  {id:'B104',size:'1500 sqft',facing:'East',road:'60 ft',price:'₹27.00 L',status:'Hold'},
+  {id:'B105',size:'2000 sqft',facing:'North-East',road:'60 ft',price:'₹36.00 L',status:'Available'},
+  {id:'C101',size:'800 sqft',facing:'West',road:'30 ft',price:'₹14.40 L',status:'Available'},
+  {id:'C102',size:'1000 sqft',facing:'East',road:'30 ft',price:'₹18.00 L',status:'Sold'},
+  {id:'C103',size:'1200 sqft',facing:'South',road:'30 ft',price:'₹21.60 L',status:'Available'},
+  {id:'C104',size:'1500 sqft',facing:'North',road:'40 ft',price:'₹27.00 L',status:'Available'},
+  {id:'C105',size:'2000 sqft',facing:'East',road:'40 ft',price:'₹36.00 L',status:'Hold'},
+  {id:'D101',size:'800 sqft',facing:'North',road:'30 ft',price:'₹14.40 L',status:'Sold'},
+  {id:'D102',size:'1000 sqft',facing:'West',road:'30 ft',price:'₹18.00 L',status:'Available'},
+  {id:'D103',size:'1200 sqft',facing:'North-East',road:'60 ft',price:'₹21.60 L',status:'Available'},
+  {id:'D104',size:'1500 sqft',facing:'East',road:'60 ft',price:'₹27.00 L',status:'Sold'},
+  {id:'D105',size:'2000 sqft',facing:'North',road:'60 ft',price:'₹36.00 L',status:'Available'},
+];
+
+/* ===== RENDER PLOTS ===== */
+function renderPlots(filter){
+  var grid=document.getElementById('plotsGrid');
+  var list=filter==='all'?plotData:plotData.filter(function(p){return p.status===filter});
+  grid.innerHTML='';
+  list.forEach(function(p){
+    var dot=p.status==='Available'?'🟢':p.status==='Hold'?'🟡':'🔴';
+    var btns='';
+    if(p.status==='Available'){
+      btns='<button class="btn btn-gold btn-sm" onclick="prefillBooking(\''+p.id+'\')">🔒 Book Now</button>'
+          +'<button class="btn btn-blue btn-sm" onclick="prefillEnquiry(\''+p.id+'\')">📩 Enquire</button>';
+    } else if(p.status==='Hold'){
+      btns='<button class="btn btn-blue btn-sm" onclick="prefillEnquiry(\''+p.id+'\')">📩 Enquire</button>';
+    } else {
+      btns='<button class="btn btn-outline btn-sm" style="border-color:var(--blue-mid);color:var(--blue-mid)" onclick="prefillEnquiry(\'similar to '+p.id+'\')">🔍 Request Similar</button>';
+    }
+    grid.innerHTML+='<div class="plot-card">'
+      +'<div class="plot-card-header"><span class="plot-no">Plot '+p.id+'</span><span class="plot-status-dot">'+dot+'</span></div>'
+      +'<div class="plot-body">'
+        +'<div class="plot-row"><span class="pk">Area</span><span class="pv">'+p.size+'</span></div>'
+        +'<div class="plot-row"><span class="pk">Facing</span><span class="pv">'+p.facing+'</span></div>'
+        +'<div class="plot-row"><span class="pk">Road Width</span><span class="pv">'+p.road+'</span></div>'
+        +'<div class="plot-row"><span class="pk">Status</span><span class="pv">'+dot+' '+p.status+'</span></div>'
+        +'<div class="plot-price"><span class="pp">'+p.price+'</span><span class="pt">Total Price</span></div>'
+        +'<div class="plot-actions">'+btns+'</div>'
+      +'</div></div>';
+  });
+}
+renderPlots('all');
+
+function filterPlots(f,btn){
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  renderPlots(f);
+}
+
+/* ===== RENDER MAP ===== */
+function renderMap(){
+  var container=document.getElementById('plotMapContainer');
+  var rows=['A','B','C','D'];
+  container.innerHTML='';
+  rows.forEach(function(row){
+    var plots=plotData.filter(function(p){return p.id.charAt(0)===row});
+    var html='<div class="map-block"><div class="map-row-label">Row '+row+'</div><div class="map-row">';
+    plots.forEach(function(p){
+      var cls=p.status==='Available'?'available':p.status==='Hold'?'hold':'sold';
+      html+='<div class="map-plot '+cls+'" onclick="openPlotPopup(\''+p.id+'\')">'
+          +'<span>'+p.id+'</span><span class="plot-sz">'+p.size+'</span>'
+          +'</div>';
+    });
+    html+='</div></div>';
+    container.innerHTML+=html;
+  });
+}
+renderMap();
+
+/* ===== POPUP ===== */
+function openPlotPopup(id){
+  var p=plotData.find(function(x){return x.id===id});
+  if(!p) return;
+  document.getElementById('popupTitle').textContent='Plot '+p.id;
+  var avCls=p.status==='Available'?'av':p.status==='Hold'?'hold':'sold';
+  var avTxt=p.status==='Available'?'🟢 Available':p.status==='Hold'?'🟡 On Hold':'🔴 Sold';
+  var btns='';
+  if(p.status!=='Sold'){
+    btns='<button class="btn btn-gold" onclick="prefillBooking(\''+p.id+'\');closePopup(\'plotPopup\')">🔒 Book Plot</button>';
+  }
+  btns+='<button class="btn btn-blue" onclick="prefillEnquiry(\''+p.id+'\');closePopup(\'plotPopup\')">📩 Send Enquiry</button>';
+  document.getElementById('popupBody').innerHTML=
+    '<div class="popup-detail-row"><span class="pdk">Plot Number</span><span class="pdv">'+p.id+'</span></div>'
+   +'<div class="popup-detail-row"><span class="pdk">Size</span><span class="pdv">'+p.size+'</span></div>'
+   +'<div class="popup-detail-row"><span class="pdk">Facing</span><span class="pdv">'+p.facing+'</span></div>'
+   +'<div class="popup-detail-row"><span class="pdk">Road Width</span><span class="pdv">'+p.road+'</span></div>'
+   +'<div class="popup-detail-row"><span class="pdk">Price</span><span class="pdv" style="color:var(--blue);font-size:17px">'+p.price+'</span></div>'
+   +'<div><span class="popup-avail '+avCls+'">'+avTxt+'</span></div>'
+   +'<div class="popup-actions">'+btns+'</div>';
+  document.getElementById('plotPopup').classList.add('open');
+}
+
+function closePopup(id){
+  document.getElementById(id).classList.remove('open');
+}
+
+document.querySelectorAll('.popup-overlay').forEach(function(el){
+  el.addEventListener('click',function(e){if(e.target===el) el.classList.remove('open')});
+});
+
+/* ===== PREFILL HELPERS ===== */
+function prefillBooking(plotId){
+  document.getElementById('bk_plot').value=plotId;
+  document.querySelector('#booking').scrollIntoView({behavior:'smooth'});
+}
+function prefillEnquiry(txt){
+  document.getElementById('eq_message').value='Interested in Plot '+txt;
+  document.querySelector('#enquiry').scrollIntoView({behavior:'smooth'});
+}
+
+/* ===== ENQUIRY FORM ===== */
+function submitEnquiry(e){
+  e.preventDefault();
+  var lead={
+    id:'LEAD-'+Date.now(),
+    name:document.getElementById('eq_name').value,
+    phone:document.getElementById('eq_mobile').value,
+    requirement:(document.getElementById('eq_purpose').value||'—')+' · '+(document.getElementById('eq_size').value||'—'),
+    budget:document.getElementById('eq_budget').value||'—',
+    date:new Date().toLocaleDateString('en-IN'),
+    status:'New'
+  };
+  var leads=getLeads();
+  leads.push(lead);
+  saveLeads(leads);
+  document.getElementById('eq_success').style.display='block';
+  document.getElementById('enquiryForm').reset();
+  setTimeout(function(){document.getElementById('eq_success').style.display='none'},5000);
+}
+
+/* ===== BOOKING FORM ===== */
+function submitBooking(e){
+  e.preventDefault();
+  var count=parseInt(localStorage.getItem('vi_booking_count')||'0')+1;
+  localStorage.setItem('vi_booking_count',count);
+  var bid='BOOK-2026-'+String(count).padStart(3,'0');
+  document.getElementById('bookingID').textContent=bid;
+  document.getElementById('bookingSuccess').style.display='block';
+  document.getElementById('bookingForm').reset();
+  document.getElementById('upload_label').textContent='Click to upload screenshot (JPG/PNG/PDF)';
+  document.getElementById('bookingSuccess').scrollIntoView({behavior:'smooth'});
+}
+
+function updateFileName(inp){
+  document.getElementById('upload_label').textContent=inp.files[0]?inp.files[0].name:'Click to upload screenshot';
+}
+
+/* ===== SITE VISIT ===== */
+function submitSiteVisit(e){
+  e.preventDefault();
+  document.getElementById('sv_success').style.display='block';
+  document.getElementById('siteVisitForm').reset();
+  setTimeout(function(){document.getElementById('sv_success').style.display='none'},5000);
+}
+
+/* ===== CALCULATOR ===== */
+function calculatePrice(){
+  var sz=parseFloat(document.getElementById('calc_size').value);
+  var rt=parseFloat(document.getElementById('calc_rate').value);
+  if(!sz||!rt) return;
+  var plot=sz*rt;
+  var reg=plot*0.06;
+  var stamp=plot*0.05;
+  var total=plot+reg+stamp;
+  document.getElementById('calcResult').style.display='block';
+  document.getElementById('cr_plot').textContent=fmt(plot);
+  document.getElementById('cr_reg').textContent=fmt(reg);
+  document.getElementById('cr_stamp').textContent=fmt(stamp);
+  document.getElementById('cr_total').textContent=fmt(total);
+}
+function fmt(n){
+  if(n>=10000000) return '₹'+(n/10000000).toFixed(2)+' Cr';
+  if(n>=100000) return '₹'+(n/100000).toFixed(2)+' L';
+  return '₹'+n.toLocaleString('en-IN');
+}
+
+/* ===== LEADS localStorage ===== */
+function getLeads(){try{return JSON.parse(localStorage.getItem('vi_leads')||'[]')}catch(e){return[]}}
+function saveLeads(l){localStorage.setItem('vi_leads',JSON.stringify(l))}
+
+/* ===== ADMIN LOGIN ===== */
+var adminLoggedIn = false;
+
+function openLoginModal(){
+  if(adminLoggedIn){ toggleDashboard(); return; }
+  document.getElementById('loginModal').classList.add('open');
+  document.getElementById('adminUsername').focus();
+}
+
+function closeLoginModal(){
+  document.getElementById('loginModal').classList.remove('open');
+  document.getElementById('adminUsername').value = '';
+  document.getElementById('adminPassword').value = '';
+  document.getElementById('loginError').style.display = 'none';
+}
+
+function handleAdminLogin(e){
+  e.preventDefault();
+  var username = document.getElementById('adminUsername').value.trim();
+  var password = document.getElementById('adminPassword').value;
+  var errorDiv = document.getElementById('loginError');
+  
+  if(username === 'VeracityAdmin' && password === 'Veracity@123'){
+    adminLoggedIn = true;
+    errorDiv.style.display = 'none';
+    closeLoginModal();
+    toggleDashboard();
+    showSparkles();
+  } else {
+    errorDiv.textContent = '❌ Invalid credentials. Try again.';
+    errorDiv.style.display = 'block';
+    document.getElementById('adminPassword').value = '';
+  }
+}
+
+function showSparkles(){
+  var btn = document.querySelector('.admin-btn');
+  for(var i = 0; i < 12; i++){
+    var spark = document.createElement('div');
+    spark.className = 'login-star';
+    var angle = (i / 12) * Math.PI * 2;
+    var dist = 40 + Math.random() * 20;
+    spark.style.left = (btn.offsetLeft + btn.offsetWidth/2 + Math.cos(angle) * dist) + 'px';
+    spark.style.top = (btn.offsetTop + btn.offsetHeight/2 + Math.sin(angle) * dist) + 'px';
+    spark.style.animation = 'sparkle 0.6s ease-out forwards';
+    document.body.appendChild(spark);
+    setTimeout(function(s){ document.body.removeChild(s); }, 600, spark);
+  }
+}
+
+/* ===== RESTORE LOGIN STATE ===== */
+var dashVisible=false;
+function toggleDashboard(){
+  if(!adminLoggedIn) return;
+  dashVisible=!dashVisible;
+  var d=document.getElementById('dashboard');
+  d.style.display=dashVisible?'block':'none';
+  if(dashVisible){d.scrollIntoView({behavior:'smooth'});refreshDashboard()}
+}
+
+function refreshDashboard(){
+  var leads=getLeads();
+  var stats=document.getElementById('dashStats');
+  var counts={New:0,Contacted:0,'Site Visit Scheduled':0,Converted:0,Rejected:0,Total:leads.length};
+  leads.forEach(function(l){if(counts[l.status]!==undefined) counts[l.status]++});
+  stats.innerHTML=
+    '<div class="ds-card"><div class="dsv">'+counts.Total+'</div><div class="dsl">Total Leads</div></div>'
+   +'<div class="ds-card"><div class="dsv" style="color:#1565c0">'+counts.New+'</div><div class="dsl">New</div></div>'
+   +'<div class="ds-card"><div class="dsv" style="color:#2e7d32">'+counts.Converted+'</div><div class="dsl">Converted</div></div>'
+   +'<div class="ds-card"><div class="dsv" style="color:#e65100">'+counts.Contacted+'</div><div class="dsl">Contacted</div></div>';
+  var tbody=document.getElementById('leadsTableBody');
+  var empty=document.getElementById('emptyLeads');
+  if(!leads.length){tbody.innerHTML='';empty.style.display='block';return}
+  empty.style.display='none';
+  var statuses=['New','Contacted','Site Visit Scheduled','Converted','Rejected'];
+  tbody.innerHTML=leads.map(function(l,i){
+    var opts=statuses.map(function(s){return'<option'+(s===l.status?' selected':'')+'>'+s+'</option>'}).join('');
+    return'<tr>'
+      +'<td style="font-weight:600;color:var(--blue-mid);font-size:12px">'+l.id+'</td>'
+      +'<td>'+l.name+'</td>'
+      +'<td>'+l.phone+'</td>'
+      +'<td style="max-width:150px;word-break:break-word">'+l.requirement+'</td>'
+      +'<td>'+l.budget+'</td>'
+      +'<td>'+l.date+'</td>'
+      +'<td><select class="status-select" onchange="updateLeadStatus('+i+',this.value)">'+opts+'</select></td>'
+      +'</tr>';
+  }).join('');
+}
+
+function updateLeadStatus(idx,status){
+  var leads=getLeads();
+  leads[idx].status=status;
+  saveLeads(leads);
+  refreshDashboard();
+}
+
+function exportCSV(){
+  var leads=getLeads();
+  if(!leads.length){alert('No leads to export.');return}
+  var hdr='Lead ID,Name,Phone,Requirement,Budget,Date,Status\n';
+  var rows=leads.map(function(l){
+    return[l.id,l.name,l.phone,'"'+l.requirement+'"',l.budget,l.date,l.status].join(',');
+  }).join('\n');
+  var blob=new Blob([hdr+rows],{type:'text/csv;charset=utf-8;'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download='vi_leads_'+Date.now()+'.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+
+function clearAllLeads(){
+  if(confirm('Delete all leads? This cannot be undone.')){
+    localStorage.removeItem('vi_leads');
+    refreshDashboard();
+  }
+}
+
+/* ===== AI CHAT — FULL AGENTIC ENGINE ===== */
+var OPENAI_KEY = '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';
+var aiHistory = [];
+
+/* ---------- Flow state machine ---------- */
+var aiFlow = null;
+/* aiFlow structure:
+   { type: 'enquiry'|'booking'|'sitevisit',
+     step: 0..n,
+     data: {} }
+*/
+
+var FLOW_DEFS = {
+  enquiry: {
+    steps:[
+      {key:'name',   prompt:'What is your **full name**?'},
+      {key:'phone',  prompt:'Your **mobile number** (WhatsApp preferred)?'},
+      {key:'email',  prompt:'Your **email address**? *(or type "skip")*'},
+      {key:'purpose',prompt:'What is your **purpose**?\n1️⃣ Buy Plot  2️⃣ Investment  3️⃣ Price Enquiry  4️⃣ Callback Request'},
+      {key:'size',   prompt:'Which **plot size** interests you?\n1️⃣ 800 sqft (₹8.79L)  2️⃣ 1000 sqft (₹10.99L)  3️⃣ 1200 sqft (₹13.19L)  4️⃣ 1500 sqft (₹16.49L)  5️⃣ 2000 sqft (₹21.98L)  6️⃣ Any'},
+      {key:'budget', prompt:'What is your **budget range**?\n1️⃣ Below 10 Lakh  2️⃣ 10–20 Lakh  3️⃣ 20–50 Lakh  4️⃣ 50 Lakh+'},
+      {key:'message',prompt:'Any **specific requirements or questions**? *(or type "skip")*'}
+    ]
+  },
+  booking: {
+    steps:[
+      {key:'name',   prompt:'Please share your **full name** to proceed with booking.'},
+      {key:'phone',  prompt:'Your **mobile number**?'},
+      {key:'email',  prompt:'Your **email address**? *(or type "skip")*'},
+      {key:'plot',   prompt:'Which **plot number** do you want to book?\nAvailable: A101, A102, A105, B102, B103, B105, C101, C103, C104, D102, D103, D105\n*(or type "help me choose")*'},
+      {key:'amount', prompt:'What **booking amount** are you paying? *(minimum ₹50,000)*'},
+      {key:'payment',prompt:'**Payment mode**?\n1️⃣ UPI  2️⃣ Bank Transfer  3️⃣ Cash'},
+      {key:'address',prompt:'Your **residential address**? *(or type "skip")*'}
+    ]
+  },
+  sitevisit: {
+    steps:[
+      {key:'name',    prompt:'Your **full name**?'},
+      {key:'phone',   prompt:'Your **phone number**?'},
+      {key:'date',    prompt:'Preferred **visit date**? (e.g. 25 Jan 2026)\n📅 We are open Mon–Sat 9AM–7PM, Sun 10AM–5PM'},
+      {key:'time',    prompt:'Preferred **visit time**?\n1️⃣ 09:00 AM  2️⃣ 10:00 AM  3️⃣ 11:00 AM  4️⃣ 12:00 PM  5️⃣ 02:00 PM  6️⃣ 03:00 PM  7️⃣ 04:00 PM  8️⃣ 05:00 PM'},
+      {key:'visitors',prompt:'How many **visitors**? (1–10)'},
+      {key:'vehicle', prompt:'Do you need a **vehicle / pickup**?\n1️⃣ No – I will arrange my own  2️⃣ Yes – Please arrange pickup'}
+    ]
+  }
+};
+
+/* Maps numeric shortcuts to human values */
+var STEP_MAPS = {
+  purpose: {1:'Buy Plot',2:'Investment',3:'Price Enquiry',4:'Callback Request'},
+  size:    {1:'800 sqft',2:'1000 sqft',3:'1200 sqft',4:'1500 sqft',5:'2000 sqft',6:'Any'},
+  budget:  {1:'Below 10 Lakh',2:'10–20 Lakh',3:'20–50 Lakh',4:'50 Lakh+'},
+  payment: {1:'UPI',2:'Bank Transfer',3:'Cash'},
+  time:    {1:'09:00 AM',2:'10:00 AM',3:'11:00 AM',4:'12:00 PM',5:'02:00 PM',6:'03:00 PM',7:'04:00 PM',8:'05:00 PM'},
+  vehicle: {1:'No – I will arrange my own',2:'Yes – Please arrange pickup'}
+};
+
+var AI_SYSTEM_PROMPT =
+  'You are Veracity AI, a smart and warm real estate assistant for Veracity Infraventure Pvt. Ltd.\n\n'
+  + 'PROJECT: Greenfield Township, Sector 12, Lucknow–Kanpur Highway (NH-27), UP. RERA Approved. Bank Loan Available.\n'
+  + 'Total 32 acres · 120 plots · 48 available · Starting ₹8.79 Lakh · Rate ₹1,099/sqft\n\n'
+  + 'SIZES & PRICES: 800sqft=₹8.79L | 1000sqft=₹10.99L | 1200sqft=₹13.19L | 1500sqft=₹16.49L | 2000sqft=₹21.98L\n\n'
+  + 'AVAILABLE PLOTS: A101(800sqft,East,₹8.79L), A102(1000sqft,North,₹10.99L), A105(2000sqft,West,₹21.98L), '
+  + 'B102(1000sqft,East,₹10.99L), B103(1200sqft,North,60ft road,₹13.19L), B105(2000sqft,NE,60ft,₹21.98L), '
+  + 'C101(800sqft,West,₹8.79L), C103(1200sqft,South,₹13.19L), C104(1500sqft,North,₹16.49L), '
+  + 'D102(1000sqft,West,₹10.99L), D103(1200sqft,NE,60ft,₹13.19L), D105(2000sqft,North,60ft,₹21.98L)\n\n'
+  + 'AMENITIES: 24/7 Security & CCTV, Landscaped Parks, Underground Power, Water Supply, 30-60ft Roads, '
+  + 'Drainage, Club House, Swimming Pool, Gym, Community Temple, Optical Fibre.\n\n'
+  + 'CONTACT: +91-9919666627, +91-9044035051, sales@veracityinfraventure.com\n'
+  + 'OFFICE HOURS: Mon-Sat 9AM-7PM, Sun 10AM-5PM\n\n'
+  + '--- SPECIAL INSTRUCTIONS ---\n'
+  + 'When the user wants to: (a) send enquiry, (b) book a plot, or (c) book a site visit, '
+  + 'you will conduct a step-by-step conversation to collect the required details, then confirm and auto-submit.\n'
+  + 'The calling code handles the step flow. Your job is to answer general questions naturally.\n'
+  + 'Be concise, warm, and helpful. Never make up data not listed above.';
+
+/* ---------- intent detection ---------- */
+function detectIntent(text){
+  var t = text.toLowerCase();
+  if(/enquir|question|interest|want info|tell me more|know more/.test(t)) return 'enquiry';
+  if(/book.*plot|buy.*plot|purchase|confirm.*plot|reserve/.test(t)) return 'booking';
+  if(/site visit|visit|tour|come see|schedule.*visit|book.*visit|visit.*site/.test(t)) return 'sitevisit';
+  return null;
+}
+
+/* ---------- form auto-submit functions ---------- */
+function aiSubmitEnquiry(d){
+  var purposeMap={1:'Buy Plot',2:'Investment',3:'Price Enquiry',4:'Callback Request'};
+  var sizeMap={1:'800 sqft',2:'1000 sqft',3:'1200 sqft',4:'1500 sqft',5:'2000 sqft',6:'Any'};
+  var budgetMap={1:'Below 10 Lakh',2:'10–20 Lakh',3:'20–50 Lakh',4:'50 Lakh+'};
+  var lead = {
+    id: 'LEAD-'+Date.now(),
+    name: d.name||'',
+    phone: d.phone||'',
+    requirement: (purposeMap[d.purpose]||d.purpose||'—')+' · '+(sizeMap[d.size]||d.size||'—'),
+    budget: budgetMap[d.budget]||d.budget||'—',
+    date: new Date().toLocaleDateString('en-IN'),
+    status: 'New',
+    source: 'AI Chat'
+  };
+  var leads = getLeads(); leads.push(lead); saveLeads(leads);
+  /* fill visible form too */
+  try{
+    document.getElementById('eq_name').value = d.name||'';
+    document.getElementById('eq_mobile').value = d.phone||'';
+    if(d.email && d.email.toLowerCase()!=='skip') document.getElementById('eq_email').value = d.email;
+    document.getElementById('eq_message').value = d.message && d.message.toLowerCase()!=='skip' ? d.message : 'Submitted via AI Chat';
+  }catch(e){}
+  return lead.id;
+}
+
+function aiSubmitSiteVisit(d){
+  var timeMap={1:'09:00 AM',2:'10:00 AM',3:'11:00 AM',4:'12:00 PM',5:'02:00 PM',6:'03:00 PM',7:'04:00 PM',8:'05:00 PM'};
+  var vehicleMap={1:'No – I will arrange my own',2:'Yes – Please arrange pickup'};
+  var lead = {
+    id: 'VISIT-'+Date.now(),
+    name: d.name||'',
+    phone: d.phone||'',
+    requirement: 'Site Visit · '+d.date+' '+( timeMap[d.time]||d.time||''),
+    budget: '—',
+    date: new Date().toLocaleDateString('en-IN'),
+    status: 'Site Visit Scheduled',
+    source: 'AI Chat'
+  };
+  var leads = getLeads(); leads.push(lead); saveLeads(leads);
+  try{
+    document.getElementById('sv_name').value = d.name||'';
+    document.getElementById('sv_phone').value = d.phone||'';
+    if(d.visitors) document.getElementById('sv_visitors').value = d.visitors;
+  }catch(e){}
+  return lead.id;
+}
+
+function aiSubmitBooking(d){
+  var payMap={1:'UPI',2:'Bank Transfer',3:'Cash'};
+  var count = parseInt(localStorage.getItem('vi_booking_count')||'0')+1;
+  localStorage.setItem('vi_booking_count', count);
+  var bid = 'BOOK-2026-'+String(count).padStart(3,'0');
+  var lead = {
+    id: bid,
+    name: d.name||'',
+    phone: d.phone||'',
+    requirement: 'Book Plot '+d.plot+' · '+d.amount,
+    budget: d.amount||'—',
+    date: new Date().toLocaleDateString('en-IN'),
+    status: 'New',
+    source: 'AI Chat'
+  };
+  var leads = getLeads(); leads.push(lead); saveLeads(leads);
+  try{
+    document.getElementById('bk_plot').value = d.plot||'';
+    document.getElementById('bk_name').value = d.name||'';
+    document.getElementById('bk_mobile').value = d.phone||'';
+    if(d.email && d.email.toLowerCase()!=='skip') document.getElementById('bk_email').value = d.email;
+    if(d.amount) document.getElementById('bk_amount').value = d.amount.replace(/[^0-9]/g,'');
+    document.getElementById('bookingID').textContent = bid;
+    document.getElementById('bookingSuccess').style.display = 'block';
+  }catch(e){}
+  return bid;
+}
+
+/* ---------- step normaliser ---------- */
+function normaliseStep(key, val){
+  var map = STEP_MAPS[key];
+  if(map){
+    var num = parseInt(val);
+    if(map[num]) return map[num];
+  }
+  if(val.toLowerCase()==='skip') return '';
+  return val;
+}
+
+/* ---------- flow next step ---------- */
+function flowNext(userText){
+  if(!aiFlow) return false;
+  var steps = FLOW_DEFS[aiFlow.type].steps;
+
+  /* If this is first message after flow start, treat as answer to step 0 question
+     (step counter starts at 0 = "asking", after answer increments) */
+  var currentStep = aiFlow.step;
+  if(currentStep >= steps.length){
+    /* all done — should have been submitted already */
+    aiFlow = null; return false;
+  }
+
+  /* Store the answer */
+  var key = steps[currentStep].key;
+  aiFlow.data[key] = normaliseStep(key, userText);
+  aiFlow.step++;
+
+  /* If there are more steps, ask next question */
+  if(aiFlow.step < steps.length){
+    var next = steps[aiFlow.step];
+    /* Show bot asking next question */
+    setTimeout(function(){
+      showTypingThen(next.prompt.replace(/\*\*/g,''));
+    }, 300);
+    return true;
+  }
+
+  /* All steps done — confirm & submit */
+  var type = aiFlow.type;
+  var data = aiFlow.data;
+  aiFlow = null;
+
+  setTimeout(function(){
+    var confirmLines = '✅ Thank you! Here is a summary:\n\n';
+    Object.keys(data).forEach(function(k){
+      if(data[k]) confirmLines += '• '+k.charAt(0).toUpperCase()+k.slice(1)+': '+data[k]+'\n';
+    });
+
+    var result;
+    if(type==='enquiry'){
+      result = aiSubmitEnquiry(data);
+      confirmLines += '\n🎉 Your enquiry has been submitted!\nLead ID: '+result+'\nOur advisor will contact you within 30 minutes.';
+    } else if(type==='sitevisit'){
+      result = aiSubmitSiteVisit(data);
+      confirmLines += '\n🏡 Site visit scheduled!\nVisit ID: '+result+'\nOur team will confirm within 30 minutes.';
+    } else if(type==='booking'){
+      result = aiSubmitBooking(data);
+      confirmLines += '\n🔒 Booking confirmed!\nBooking ID: **'+result+'**\nPlease save this ID. Our team will contact you within 2 hours.';
+    }
+    confirmLines += '\n\nFor any help call: +91-9919666627';
+    showTypingThen(confirmLines);
+  }, 400);
+  return true;
+}
+
+/* ---------- show typing then message ---------- */
+function showTypingThen(msg){
+  var typing = document.getElementById('aiTyping');
+  typing.classList.add('show');
+  document.getElementById('aiMessages').scrollTop = 99999;
+  setTimeout(function(){
+    typing.classList.remove('show');
+    appendMessage('bot', msg);
+  }, 700);
+}
+
+/* ---------- start a flow ---------- */
+function startFlow(type){
+  aiFlow = { type: type, step: 0, data: {} };
+  document.getElementById('aiChips').style.display = 'none';
+  var greetings = {
+    enquiry:   'Sure! Let me collect your details to submit an enquiry. I\'ll guide you step by step. 📋\n\n'+FLOW_DEFS.enquiry.steps[0].prompt.replace(/\*\*/g,''),
+    booking:   'Great! Let\'s book your plot. 🔒 I\'ll ask a few questions.\n\n'+FLOW_DEFS.booking.steps[0].prompt.replace(/\*\*/g,''),
+    sitevisit: 'Let\'s schedule your site visit! 🏡 Just a few details.\n\n'+FLOW_DEFS.sitevisit.steps[0].prompt.replace(/\*\*/g,'')
+  };
+  showTypingThen(greetings[type]);
+}
+
+/* ---------- UI helpers ---------- */
+function toggleAIChat(){
+  var panel = document.getElementById('aiChatPanel');
+  panel.classList.toggle('open');
+  if(panel.classList.contains('open')) document.getElementById('aiInput').focus();
+}
+
+function nowTime(){
+  var d = new Date();
+  return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
+}
+
+function appendMessage(role, text){
+  var msgs = document.getElementById('aiMessages');
+  var div = document.createElement('div');
+  div.className = 'ai-msg '+(role==='user'?'user':'bot');
+  var safe = text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\n/g,'<br>');
+  div.innerHTML = '<div class="ai-bubble">'+safe+'</div><div class="ai-msg-time">'+nowTime()+'</div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function sendChip(btn){
+  document.getElementById('aiInput').value = btn.textContent;
+  sendAIMessage();
+}
+
+/* ---------- main send ---------- */
+function sendAIMessage(){
+  var input = document.getElementById('aiInput');
+  var text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  input.style.height = 'auto';
+
+  appendMessage('user', text);
+  document.getElementById('aiChips').style.display = 'none';
+
+  /* If we are inside a flow, handle step */
+  if(aiFlow !== null){
+    aiHistory.push({role:'user', content:text});
+    flowNext(text);
+    return;
+  }
+
+  /* Check if user wants to start a new flow */
+  var intent = detectIntent(text);
+  if(intent){
+    aiHistory.push({role:'user', content:text});
+    startFlow(intent);
+    return;
+  }
+
+  /* Otherwise — general GPT-4o Q&A */
+  aiHistory.push({role:'user', content:text});
+  var typing = document.getElementById('aiTyping');
+  typing.classList.add('show');
+  document.getElementById('aiMessages').scrollTop = 99999;
+
+  var messages = [{role:'system', content:AI_SYSTEM_PROMPT}].concat(aiHistory.slice(-10));
+
+  fetch('https://api.openai.com/v1/chat/completions',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+OPENAI_KEY},
+    body:JSON.stringify({model:'gpt-4o',messages:messages,max_tokens:500,temperature:0.65})
+  })
+  .then(function(r){return r.json()})
+  .then(function(data){
+    typing.classList.remove('show');
+    if(data.choices && data.choices[0]){
+      var reply = data.choices[0].message.content.trim();
+      aiHistory.push({role:'assistant', content:reply});
+      /* check if GPT itself detected an action intent */
+      var gptIntent = detectIntent(reply+' '+text);
+      if(gptIntent && !aiFlow){
+        appendMessage('bot', reply);
+        setTimeout(function(){ startFlow(gptIntent); }, 800);
+      } else {
+        appendMessage('bot', reply);
+      }
+    } else {
+      appendMessage('bot','Sorry, I had trouble responding. Please call +91-9919666627.');
+    }
+  })
+  .catch(function(){
+    typing.classList.remove('show');
+    appendMessage('bot','⚠ Network error. Please call +91-9919666627.');
+  });
+}
+
+/* ===== SMOOTH SCROLL HELPER ===== */
+function scrollTo(sel){
+  var el=document.querySelector(sel);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+
+/* ===== SET MIN DATE FOR SITE VISIT ===== */
+(function(){
+  var t=document.getElementById('sv_date');
+  if(t){var d=new Date();d.setDate(d.getDate()+1);t.min=d.toISOString().split('T')[0]}
+})();
+
+/* ===== GALLERY DATA (real plot photos — Sultanpur Road / Lucknow) ===== */
+var galleryPhotos = [
+  /* ---- Entry & Roads ---- */
+  {
+    src:'https://raw.githubusercontent.com/Ninjaboy249/azure-devops-copilot-bugs/dfb0a15df743f3fcbff5d6ab09c48c00c827deba/entrygate.webp',
+    caption:'Township Main Entry Gate',sub:'Flagged gated entrance · Greenfield Township',cat:'entry'
+  },
+  {
+    src:'https://images.unsplash.com/photo-1519984388953-d2406bc725e1?w=800&q=85',
+    caption:'Internal Road Network',sub:'30–60 ft wide BT roads inside campus',cat:'entry'
+  },
+  {
+    src:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=85',
+    caption:'Black-top Road with Flags',sub:'Smooth approach road to plots',cat:'entry'
+  },
+  /* ---- Boundary & Walls ---- */
+  {
+    src:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=85',
+    caption:'Precast Boundary Wall',sub:'Reinforced cement precast — Plot boundary',cat:'boundary'
+  },
+  {
+    src:'https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=800&q=85',
+    caption:'Compound Wall with Gate',sub:'Steel sliding gate · Sector 12',cat:'boundary'
+  },
+  {
+    src:'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800&q=85',
+    caption:'Brick Boundary Demarcation',sub:'Plot corners marked with red bricks',cat:'boundary'
+  },
+  /* ---- Plot Views ---- */
+  {
+    src:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=85',
+    caption:'Open Plot — Ready to Build',sub:'Clear title · RERA approved',cat:'plot'
+  },
+  {
+    src:'https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=800&q=85',
+    caption:'East-facing Plot Row',sub:'800–1200 sqft plots · Row A',cat:'plot'
+  },
+  {
+    src:'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&q=85',
+    caption:'Township Aerial View',sub:'32 acres · 120 plots · Greenfield Township',cat:'plot'
+  },
+  {
+    src:'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=85',
+    caption:'Green Belt &amp; Open Spaces',sub:'Landscaped parks between plot rows',cat:'plot'
+  },
+  {
+    src:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=85',
+    caption:'Corner Plot — Plot D105',sub:'2000 sqft · North-facing · ₹21.98 L',cat:'plot'
+  },
+  {
+    src:'https://images.unsplash.com/photo-1494526585095-c41746248156?w=800&q=85',
+    caption:'Completed Homes in Vicinity',sub:'Neighbouring area development',cat:'plot'
+  }
+];
+
+var lbActiveIdx = 0;
+var lbFiltered = galleryPhotos.slice();
+
+function filterGallery(cat, btn){
+  document.querySelectorAll('.gallery-tab').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  lbFiltered = cat==='all' ? galleryPhotos : galleryPhotos.filter(function(p){return p.cat===cat});
+  renderGallery();
+}
+
+function renderGallery(){
+  var grid = document.getElementById('galleryGrid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  lbFiltered.forEach(function(p, i){
+    var div = document.createElement('div');
+    div.className = 'gallery-item';
+    // Make first item in 'all' view span 2 columns
+    if(i===0 && lbFiltered.length > 3) div.style.gridColumn = 'span 2';
+    div.innerHTML =
+      '<img src="'+p.src+'" alt="'+p.caption+'" loading="lazy">'
+     +'<div class="gallery-caption">'+p.caption+'<span>'+p.sub+'</span></div>';
+    div.addEventListener('click', function(){ openLB(i); });
+    grid.appendChild(div);
+  });
+}
+
+function openLB(idx){
+  lbActiveIdx = idx;
+  var p = lbFiltered[idx];
+  document.getElementById('lbImg').src = p.src;
+  document.getElementById('lbCaption').innerHTML = p.caption + ' · ' + p.sub;
+  document.getElementById('lbOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLB(){
+  document.getElementById('lbOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lbNav(dir){
+  lbActiveIdx = (lbActiveIdx + dir + lbFiltered.length) % lbFiltered.length;
+  openLB(lbActiveIdx);
+}
+
+document.addEventListener('keydown', function(e){
+  if(!document.getElementById('lbOverlay').classList.contains('open')) return;
+  if(e.key==='ArrowLeft') lbNav(-1);
+  if(e.key==='ArrowRight') lbNav(1);
+  if(e.key==='Escape') closeLB();
+});
+
+// Init gallery on load
+renderGallery();
+
+/* ===== PRICE TREND CHART ===== */
+var trendData = {
+  '1Y':{
+    labels:['Jul–Sept\'25','Oct–Dec\'25','Jan–Mar\'26','Apr–Jun\'26'],
+    sultanpur:[5558,5710,6137,6161],
+    sector4:[6680,6720,100,6100],   // sector 4 had data gap Jan-Mar (dropped off)
+    gomti:[7300,7640,7850,7900]
+  },
+  '3Y':{
+    labels:['Jul–Sept\'23','Jan\'24','Jul\'24','Jan\'25','Jul–Sept\'25','Apr–Jun\'26'],
+    sultanpur:[4800,5050,5200,5450,5558,6161],
+    sector4:[5500,5700,5950,6300,6680,6100],
+    gomti:[6200,6500,6800,7100,7300,7900]
+  },
+  '5Y':{
+    labels:['2021','2022','2023','2024','2025','2026'],
+    sultanpur:[3800,4200,4600,5200,5700,6161],
+    sector4:[4000,4500,5000,5700,6400,6100],
+    gomti:[5000,5500,6000,6600,7200,7900]
+  }
+};
+var activeTrendPeriod='1Y';
+
+function setTrendPeriod(p,btn){
+  document.querySelectorAll('.trend-tab').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  activeTrendPeriod=p;
+  drawTrendChart();
+}
+
+function drawTrendChart(){
+  var canvas=document.getElementById('trendCanvas');
+  if(!canvas) return;
+  var d=trendData[activeTrendPeriod];
+  var labels=d.labels;
+  var series=[
+    {data:d.sultanpur,color:'#e74c3c',fill:'rgba(231,76,60,.12)'},
+    {data:d.sector4,color:'#5c6bc0',fill:'rgba(92,107,192,.10)'},
+    {data:d.gomti,color:'#27ae60',fill:'rgba(39,174,96,.12)'}
+  ];
+
+  var container=canvas.parentElement;
+  var W=container.clientWidth||800;
+  var H=280;
+  canvas.width=W;
+  canvas.height=H;
+  var ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+
+  var padL=52,padR=20,padT=16,padB=32;
+  var chartW=W-padL-padR;
+  var chartH=H-padT-padB;
+
+  // Y range
+  var allVals=[];
+  series.forEach(function(s){s.data.forEach(function(v){if(v>0)allVals.push(v)})});
+  var minY=Math.floor(Math.min.apply(null,allVals)/1000)*1000;
+  var maxY=Math.ceil(Math.max.apply(null,allVals)/1000)*1000+500;
+
+  // grid lines
+  var steps=5;
+  ctx.strokeStyle='#e8edf8';ctx.lineWidth=1;
+  for(var i=0;i<=steps;i++){
+    var y=padT+chartH-(chartH/steps)*i;
+    ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+chartW,y);ctx.stroke();
+    ctx.fillStyle='#8a94b0';ctx.font='11px -apple-system,sans-serif';ctx.textAlign='right';
+    ctx.fillText(fmtK(minY+(maxY-minY)/steps*i),padL-6,y+4);
+  }
+
+  // y-axis label
+  ctx.save();ctx.translate(12,H/2);ctx.rotate(-Math.PI/2);
+  ctx.fillStyle='#8a94b0';ctx.font='11px -apple-system,sans-serif';ctx.textAlign='center';
+  ctx.fillText('₹ per sq.ft',0,0);ctx.restore();
+
+  function xPos(i){return padL+i*(chartW/(labels.length-1))}
+  function yPos(v){return padT+chartH-((v-minY)/(maxY-minY))*chartH}
+
+  // draw each series
+  series.forEach(function(s){
+    var pts=s.data.map(function(v,i){return{x:xPos(i),y:v>0?yPos(v):null}});
+
+    // fill area
+    ctx.beginPath();
+    var started=false;
+    pts.forEach(function(p){
+      if(p.y===null)return;
+      if(!started){ctx.moveTo(p.x,p.y);started=true;}
+      else ctx.lineTo(p.x,p.y);
+    });
+    if(started){
+      var lastValid=pts.filter(function(p){return p.y!==null}).pop();
+      var firstValid=pts.filter(function(p){return p.y!==null})[0];
+      ctx.lineTo(lastValid.x,padT+chartH);
+      ctx.lineTo(firstValid.x,padT+chartH);
+      ctx.closePath();
+    }
+    ctx.fillStyle=s.fill;ctx.fill();
+
+    // line
+    ctx.beginPath();started=false;
+    pts.forEach(function(p){
+      if(p.y===null){started=false;return;}
+      if(!started){ctx.moveTo(p.x,p.y);started=true;}
+      else ctx.lineTo(p.x,p.y);
+    });
+    ctx.strokeStyle=s.color;ctx.lineWidth=2.5;ctx.stroke();
+
+    // dots
+    pts.forEach(function(p){
+      if(p.y===null)return;
+      ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);
+      ctx.fillStyle='#fff';ctx.strokeStyle=s.color;ctx.lineWidth=2;
+      ctx.fill();ctx.stroke();
+    });
+  });
+
+  // x-axis labels
+  var xdiv=document.getElementById('trendXAxis');
+  xdiv.innerHTML='';
+  labels.forEach(function(l){
+    var sp=document.createElement('span');sp.textContent=l;xdiv.appendChild(sp);
+  });
+}
+
+function fmtK(n){return n>=1000?(n/1000).toFixed(0)+',000':n}
+
+window.addEventListener('resize',function(){drawTrendChart()});
+setTimeout(function(){drawTrendChart()},100);
+
+/* ===== EMI CALCULATOR ===== */
+var donutCtx=null;
+
+function calcEMI(){
+  var P=parseFloat(document.getElementById('emi_loan').value)||0;
+  var r=parseFloat(document.getElementById('emi_rate').value)/12/100||0;
+  var n=parseFloat(document.getElementById('emi_tenure').value)*12||0;
+  if(!P||!r||!n) return;
+  var emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  var totalPay=emi*n;
+  var totalInt=totalPay-P;
+  document.getElementById('emiResult').textContent='₹'+Math.round(emi).toLocaleString('en-IN');
+  document.getElementById('emiPrincipal').textContent='₹'+Math.round(P).toLocaleString('en-IN');
+  document.getElementById('emiInterest').textContent='₹'+Math.round(totalInt).toLocaleString('en-IN');
+  drawDonut(P,totalInt);
+}
+
+function drawDonut(principal,interest){
+  var canvas=document.getElementById('donutCanvas');
+  if(!canvas) return;
+  var ctx=canvas.getContext('2d');
+  var W=120,H=120,cx=60,cy=60,r=48,inner=28;
+  ctx.clearRect(0,0,W,H);
+  var total=principal+interest;
+  var pAngle=(principal/total)*Math.PI*2;
+  var iAngle=(interest/total)*Math.PI*2;
+  var start=-Math.PI/2;
+
+  // principal arc
+  ctx.beginPath();ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,r,start,start+pAngle);ctx.closePath();
+  ctx.fillStyle='#1abc9c';ctx.fill();
+
+  // interest arc
+  ctx.beginPath();ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,r,start+pAngle,start+pAngle+iAngle);ctx.closePath();
+  ctx.fillStyle='#f39c12';ctx.fill();
+
+  // donut hole
+  ctx.beginPath();ctx.arc(cx,cy,inner,0,Math.PI*2);
+  ctx.fillStyle='#f0f7ff';ctx.fill();
+}
+
+// init on load
+(function(){calcEMI();})();
+</script>
+</body>
+</html>
